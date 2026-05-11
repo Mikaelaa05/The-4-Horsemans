@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <title>The 4 Horsemans!</title>
         <link rel="stylesheet" href="/assets/css/main.css">
+        <link rel="stylesheet" href="/assets/css/eggsheld.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
             rel="stylesheet">
     </head>
