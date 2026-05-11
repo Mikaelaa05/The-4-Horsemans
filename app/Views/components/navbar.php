@@ -1,0 +1,18 @@
+<?php
+$currentPath = uri_string(); // e.g., '' for home, 'eggsheld' for EggSheld
+?>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-left">
+        <img src="/assets/img/team_logo.png" alt="Team Logo" class="navbar-logo">
+        <span class="navbar-title">The 4 Horsemans</span>
+    </div>
+    <div class="navbar-links">
+        <a href="/" class="navbar-link<?= $currentPath === '' ? ' active' : '' ?>">Home</a>
+        <a href="/eggsheld" class="navbar-link<?= $currentPath === 'eggsheld' ? ' active' : '' ?>">EggSheld</a>
+        <a href="/about" class="navbar-link<?= $currentPath === 'about' ? ' active' : '' ?>">About Us</a>
+        <a href="/forums" class="navbar-link<?= $currentPath === 'forums' ? ' active' : '' ?>">Forums</a>
+        <a href="/account" class="navbar-link<?= $currentPath === 'account' ? ' active' : '' ?>">My Account</a>
+        <a href="/contact" class="navbar-link<?= $currentPath === 'contact' ? ' active' : '' ?>">Contact Us</a>
+    </div>
+</nav>

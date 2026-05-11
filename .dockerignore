@@ -1,0 +1,43 @@
+# Ignore version control and editor files
+.git
+.gitignore
+.vscode
+.vs
+
+# Ignore node/npm stuff (if not used)
+node_modules
+npm-debug.log
+
+# Ignore OS/editor/project files
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+
+# Ignore Docker and Compose files (optional, but not needed in container)
+Dockerfile*
+docker-compose*
+compose.yaml
+
+# Ignore test and docs (not needed in container)
+tests
+README.md
+LICENSE
+
+# Ignore writable runtime files (cache, logs, uploads, etc.)
+writable/cache
+writable/debugbar
+writable/logs
+writable/session
+writable/uploads
+
+# Ignore IDE/project files
+*.classpath
+*.project
+*.settings
+*.dbmdl
+*.jfm
+
+# Ignore build artifacts
+build

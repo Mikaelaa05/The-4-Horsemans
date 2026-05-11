@@ -1,0 +1,668 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    /*background: radial-gradient(circle at 30% 50%, #e5e2d5 60%, #22211e 100%);*/
+    background: url('/assets/img/eggsheld_background.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #222;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(34, 34, 34, 0.85);
+    padding: 0.5rem 2rem;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+.navbar-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    background: #fff;
+    -o-object-fit: cover;
+       object-fit: cover;
+}
+.navbar-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+.navbar-links {
+    display: flex;
+    gap: 2rem;
+}
+.navbar-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    position: relative;
+    transition: color 0.2s;
+}
+.navbar-link.active,
+.navbar-link:hover {
+    color: #ffe066;
+}
+.navbar-link.active::after {
+    content: '';
+    display: block;
+    margin: 0 auto;
+    width: 60%;
+    height: 3px;
+    background: #ffe066;
+    border-radius: 2px;
+    margin-top: 2px;
+}
+.main-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    align-items: center;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+.main-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.5rem;
+    color: #2d2212;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
+}
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.main-btn {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2rem;
+    background: #222;
+    color: #ffe066;
+    border: none;
+    border-radius: 5px;
+    padding: 1rem 3rem;
+    margin: 0.5rem 0;
+    box-shadow: 4px 4px 0 #ffe066, 8px 8px 0 #22211e;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.main-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
+}
+.sub-buttons {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+.sub-btn {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.1rem;
+    background: #fff;
+    color: #222;
+    border: none;
+    border-radius: 5px;
+    padding: 0.7rem 2rem;
+    margin: 0.5rem 0;
+    box-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+.sub-btn:hover {
+    background: #ffe066;
+    color: #222;
+}
+.footer {
+    background: #22211e;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 0 1rem 0;
+    margin-top: 4rem;
+    flex-shrink: 0;
+}
+.footer-logos {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 1rem;
+}
+.footer-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    -o-object-fit: cover;
+       object-fit: cover;
+}
+.footer-links {
+    margin-bottom: 0.5rem;
+}
+.footer-link {
+    color: #ffe066;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: bold;
+}
+.footer-link:hover {
+    text-decoration: underline;
+}
+.footer-copyright {
+    font-size: 0.95rem;
+    color: #bbb;
+}
+@media (max-width: 700px) {
+    .main-title { font-size: 2.2rem; }
+    .main-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
+    .footer-logos { gap: 1.5rem; }
+}
+
+/*EggSheld Section*/
+
+.eggsheld-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem 1rem;
+    background: transparent;
+    border-radius: 16px;
+    box-shadow: none;
+}
+.eggsheld-title, .eggsheld-download-title, .eggsheld-what-title, .eggsheld-story-title, .eggsheld-gallery-title {
+    font-family: 'Luckiest Guy', cursive;
+    color: #222;
+    text-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #222;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    text-align: center;
+}
+.eggsheld-video {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 960px; /* or your preferred max width */
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+}
+.video-wrapper iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+.download-btn {
+    width: 220px;
+    max-width: 90%;
+    display: block;
+    margin: 0 auto 2rem auto;
+    padding: 1rem 2.5rem;
+    background: #222;
+    color: #ffe066;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #ffe066;
+    transition: background 0.2s;
+    text-decoration: none;
+    text-align: center;
+}
+.download-btn:hover {
+    background: #ffe066;
+    color: #222;
+}
+.eggsheld-desc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 2rem;
+}
+.desc-text {
+    flex: 2;
+    font-size: 1.2rem;
+    font-family: 'Montserrat', sans-serif;
+}
+.eggsheld-logo {
+    flex: 1;
+    max-width: 180px;
+    height: auto;
+}
+.storyline-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.megg-img {
+    width: 160px;
+    height: auto;
+}
+.storyline-text {
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+.cartoony-box {
+    width: 420px; /* adjust as needed */
+    max-width: 90%;
+    color: #fff;
+    background: #111;
+    border: 4px solid #fff;
+    outline: 3px solid #000;
+    border-radius: 18px;
+    padding: 18px 24px;
+    margin: 0 auto 18px auto;
+    font-size: 1.2em;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 8px #000;
+    text-align: center;
+}
+.storyline-text.cartoony-box {
+    width: 420px; /* adjust as needed */
+    max-width: 90%;
+    margin: 0 auto 18px auto;
+}
+.gallery-categories {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0; /* We'll use margin for spacing */
+    margin-bottom: 1.5rem;
+}
+.category-carousel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+/* Category carousel wrapper for flex layout */
+.category-list-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px; /* Space between arrows and categories */
+    margin-bottom: 24px;
+}
+
+/* Category items */
+.category-list {
+    display: flex;
+    align-items: center;
+    gap: 48px; /* Increase space between categories */
+}
+
+/* Category item styles */
+.category-item {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2.2rem;
+    color: #7b5c2b;
+    text-shadow: 2px 2px 0 #ffe7a0, 4px 4px 0 #000;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+    cursor: pointer;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+}
+
+.category-item.center {
+    color: #222;
+    opacity: 1;
+    font-size: 2.8rem;
+    text-shadow: 3px 3px 0 #ffe7a0, 5px 5px 0 #000;
+    z-index: 2;
+    position: relative;
+}
+
+.category-arrow-mid {
+    font-size: 2.2rem;
+    color: #a3c7a6;
+    margin: 0 8px;
+    cursor: pointer;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    font-family: inherit;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #ffe7a0, 4px 4px 0 #000;
+    opacity: 0.9;
+    transition: color 0.2s;
+}
+
+.category-arrow-mid:hover {
+    color: #f7b801;
+}
+.category-item.side {
+    font-size: 1.2rem;
+    transform: scale(1);
+    z-index: 1;
+}
+.category-list.slide-left, .character-carousel.slide-left {
+    -webkit-animation: slideLeft 0.4s forwards;
+            animation: slideLeft 0.4s forwards;
+}
+.category-list.slide-right, .character-carousel.slide-right {
+    -webkit-animation: slideRight 0.4s forwards;
+            animation: slideRight 0.4s forwards;
+}
+@-webkit-keyframes slideLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-120px); }
+}
+@keyframes slideLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-120px); }
+}
+@-webkit-keyframes slideRight {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(120px); }
+}
+@keyframes slideRight {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(120px); }
+}
+.arrow {
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: #8c8c8c;
+    cursor: pointer;
+    margin: 0 0.2rem;
+    padding: 0 0.5rem;
+    transition: color 0.2s;
+}
+.arrow:hover {
+    color: #ffe066;
+}
+
+.character-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    gap: 0.5rem;
+}
+.gallery-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 340px;
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+.carousel-card {
+    flex: 0 0 100px;
+    margin: 0 8px;
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(.77,0,.18,1), box-shadow 0.4s, border-color 0.4s;
+    cursor: pointer;
+    opacity: 0.7;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+}
+.carousel-card.center {
+    transform: scale(1.2);
+    border-color: #f9c846;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+    opacity: 1;
+    z-index: 2;
+}
+.carousel-card.side {
+    transform: scale(1);
+    opacity: 0.7;
+    z-index: 1;
+}
+.carousel-card.selected, .carousel-card:hover {
+    border: 3px solid #ffe066;
+    box-shadow: 4px 4px 0 #222;
+    transform: scale(1.08);
+}
+.carousel-card img {
+    width: 100px;
+    height: 100px;
+    -o-object-fit: contain;
+       object-fit: contain;
+    margin-bottom: 0.5rem;
+}
+.carousel-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.character-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.character-desc {
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.character-img .details-img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid #222;
+    margin-bottom: 0.5rem;
+}
+.character-art {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.art-img {
+    width: 120px;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid #222;
+    margin-bottom: 0.3rem;
+}
+.art-2d, .art-3d {
+    text-align: center;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+@media (max-width: 900px) {
+    .eggsheld-video iframe { width: 100%; height: 220px; }
+    .eggsheld-section { max-width: 98vw; }
+    .gallery-carousel { gap: 1rem; }
+    .category-list { gap: 18px; }
+    .character-art { flex-direction: column; gap: 1rem; }
+}
+@media (max-width: 600px) {
+    .eggsheld-desc, .storyline-section { flex-direction: column; gap: 1rem; }
+    .eggsheld-logo, .megg-img { max-width: 120px; }
+}
+.character-details {
+    margin-top: 32px;
+    min-width: 1000px;   /* Increase this value */
+    /* or add: */
+    width: 1000px;
+}
+
+.character-info-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.character-desc-img-row {
+    position: relative;
+    background: #111;
+    border: 2.5px solid #fff;
+    color: #fff;
+    border-radius: 22px;
+    min-width: 700px;
+    max-width: 1100px;
+    min-height: 260px;
+    padding: 38px 38px 38px 38px;
+    margin-bottom: 38px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    gap: 32px;
+}
+
+.character-desc-text-side {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Add space for the image on the right */
+    margin-right: 120px;
+    max-width: 60%;   /* Add this line, or adjust as needed */
+    /* Or use a fixed value, e.g. max-width: 600px; */
+    word-break: break-word; /* Optional: ensures long words wrap */
+}
+
+.character-desc-text {
+    font-size: 1.18rem;
+    margin-bottom: 22px;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+}
+
+.character-name {
+    position: absolute;
+    right: 90px;
+    bottom: 38px;
+    margin-top: 0;
+    align-self: unset;
+    text-align: right;
+    font-size: 1.7rem;
+    font-family: 'Luckiest Guy', cursive;
+    color: #ffe7a0;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.character-main-img-side {
+    /* Remove flex, use absolute positioning for the image */
+    position: absolute;
+    top: 38px;
+    right: 38px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    height: auto;
+    width: auto;
+    z-index: 2;
+    background: transparent;
+    border-radius: 14px;
+    border: 2px solid #ffe7a0;
+    padding: 8px;
+}
+
+.character-main-img-side img {
+    max-width: 200px;
+    max-height: 240px;
+    width: auto;
+    height: auto;
+    display: block;
+    background: transparent;
+    border-radius: 10px;
+    border: none;
+    padding: 0;
+}
+
+.character-art-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 18px;
+}
+
+.character-art-box {
+    background: rgba(255,255,255,0.85);
+    border: 2.5px solid #222;
+    border-radius: 18px;
+    padding: 24px 28px 12px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 240px;
+    max-width: 320px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+
+.character-art-box img {
+    max-width: 180px;
+    max-height: 180px;
+    margin-bottom: 14px;
+}
+
+.character-art-label {
+    font-size: 1.13rem;
+    color: #222;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-top: 2px;
+}
+
+@media (max-width: 1100px) {
+    .character-info-box, .character-art-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+    .character-desc-img-row {
+        flex-direction: column;
+        align-items: center;
+        min-width: unset;
+        max-width: 98vw;
+        gap: 18px;
+    }
+    .character-main-img-side img {
+        max-width: 160px;
+        max-height: 180px;
+    }
+    .character-art-box {
+        min-width: 160px;
+        max-width: 98vw;
+    }
+    .character-art-box img {
+        max-width: 120px;
+        max-height: 120px;
+    }
+}
+

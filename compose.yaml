@@ -1,0 +1,31 @@
+services:
+  web:
+    build:
+      context: .
+    container_name: the4horsemans-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+
+  db:
+    image: mysql:8.0
+    container_name: the4horsemans-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: the4horsemans_db
+      MYSQL_USER: horsemans_user
+      MYSQL_PASSWORD: horsemans_pass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - the4horsemans-mysql:/var/lib/mysql
+
+volumes:
+  the4horsemans-mysql:
+    driver: local
