@@ -133,10 +133,10 @@ body {
     color: #222;
 }
 .footer {
-    background: #22211e;
+    background: rgba(34, 34, 34, 0.85);
     color: #fff;
     text-align: center;
-    padding: 2rem 0 1rem 0;
+    padding: 0.75rem 0 0.5rem 0;
     margin-top: 4rem;
     flex-shrink: 0;
 }
@@ -179,6 +179,7 @@ body {
 /*EggSheld Section*/
 
 .eggsheld-section {
+    flex-shrink: 0;
     max-width: 1100px;
     margin: 0 auto;
     padding: 2rem 1rem 4rem 1rem;
