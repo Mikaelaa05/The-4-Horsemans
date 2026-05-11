@@ -7,3 +7,4 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 $routes->get('eggsheld', 'EggSheld::index');
+$routes->get('about_us', 'About_Us::index');
