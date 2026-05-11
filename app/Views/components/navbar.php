@@ -10,7 +10,7 @@ $currentPath = uri_string(); // e.g., '' for home, 'eggsheld' for EggSheld
     <div class="navbar-links">
         <a href="/" class="navbar-link<?= $currentPath === '' ? ' active' : '' ?>">Home</a>
         <a href="/eggsheld" class="navbar-link<?= $currentPath === 'eggsheld' ? ' active' : '' ?>">EggSheld</a>
-        <a href="/about" class="navbar-link<?= $currentPath === 'about' ? ' active' : '' ?>">About Us</a>
+        <a href="/about_us" class="navbar-link<?= $currentPath === 'about_us' ? ' active' : '' ?>">About Us</a>
         <a href="/forums" class="navbar-link<?= $currentPath === 'forums' ? ' active' : '' ?>">Forums</a>
         <a href="/account" class="navbar-link<?= $currentPath === 'account' ? ' active' : '' ?>">My Account</a>
         <a href="/contact" class="navbar-link<?= $currentPath === 'contact' ? ' active' : '' ?>">Contact Us</a>
