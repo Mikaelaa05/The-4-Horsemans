@@ -55,7 +55,7 @@
 
             </div>
 
-            <h1 class="eggsheld-title">EggSheld!</h1>
+            <h1 class="eggsheld-title">Promotional Video</h1>
             <div class="eggsheld-video">
                 <div class="video-wrapper">
                     <iframe src="https://www.youtube.com/embed/xzTIWQVpsNM" frameborder="0" allowfullscreen></iframe>
