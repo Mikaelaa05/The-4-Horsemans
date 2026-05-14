@@ -14,5 +14,6 @@ $currentPath = uri_string(); // e.g., '' for home, 'eggsheld' for EggSheld
         <a href="/forums" class="navbar-link<?= $currentPath === 'forums' ? ' active' : '' ?>">Forums</a>
         <a href="/account" class="navbar-link<?= $currentPath === 'account' ? ' active' : '' ?>">My Account</a>
         <a href="/contact" class="navbar-link<?= $currentPath === 'contact' ? ' active' : '' ?>">Contact Us</a>
+        <a href="/admin_panel" class="navbar-link<?= $currentPath === 'admin_panel' ? ' active' : '' ?>">Admin Panel</a>
     </div>
 </nav>
