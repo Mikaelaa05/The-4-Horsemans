@@ -5,8 +5,8 @@
         <img src="/assets/img/eggsheld_logo.png" alt="EggSheld Logo" class="footer-logo">
     </div>
     <div class="footer-links">
-        <a href="#" class="footer-link">Contact Us</a> |
-        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="/contact_us" class="footer-link">Contact Us</a> |
+        <a href="/privacy_policy" class="footer-link">Privacy Policy</a>
     </div>
     <div class="footer-copyright">
         &copy; 2026 The 4 Horsemans. All rights reserved.
