@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <title>Privacy Policy - The 4 Horsemans!</title>
         <link rel="stylesheet" href="/assets/css/main.css">
+        <link rel="stylesheet" href="/assets/css/privacy_policy.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
             rel="stylesheet">
     </head>
@@ -13,9 +14,17 @@
 
         <?= $this->include('components/navbar') ?>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <div class="main-title">Privacy Policy!</div>
+        <div class="privacy-section">
+            <div class="privacy-title">Privacy Policy</div>
+            <div class="privacy-box">
+                <div class="privacy-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                    aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+                    cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                    culpa qui officia deserunt mollit anim id est laborum.
+                </div>
+            </div>
         </div>
 
         <?= $this->include('components/footer') ?>
