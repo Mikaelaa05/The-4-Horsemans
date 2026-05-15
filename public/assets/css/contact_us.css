@@ -1,0 +1,170 @@
+.contactus-section {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    padding: 1rem 0 3rem 0;
+}
+
+.contactus-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.5rem;
+    color: #2d2212;
+    margin-bottom: 5rem;
+    text-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
+}
+
+.contactus-content {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10rem;
+    width: 90%;
+    max-width: 1100px;
+}
+
+.contactus-form-box {
+    background: #111;
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    padding: 2.5rem 2rem 2rem 2rem;
+    flex: 1 1 340px;
+    transform: skew(-8deg, -3deg); /*rotate(-2deg);*/
+    /*transform: skew(-8deg, -3deg) rotate(-2deg);*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 320px;
+    max-width: 420px;
+}
+.contactus-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+.contactus-form label {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+.contactus-form input,
+.contactus-form textarea {
+    border: none;
+    border-radius: 7px;
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    background: #fff;
+    color: #222;
+    resize: none;
+    outline: none;
+    opacity: 0.7;
+}
+.contactus-form input:disabled,
+.contactus-form textarea:disabled {
+    background: #eee;
+    color: #888;
+    cursor: not-allowed;
+}
+.contactus-send-btn {
+    background: #6fcf97;
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 7px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transition: background 0.2s;
+}
+.contactus-login-note {
+    font-size: 0.95rem;
+    color: #f7c873;
+    margin-top: 0.7rem;
+    text-align: left;
+}
+
+.contactus-social-box {
+    background: #222;
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    padding: 2.5rem 2rem 2rem 2rem;
+    flex: 1 1 320px;
+    min-width: 260px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transform: skew(8deg, 3deg); /*rotate(2deg);*/
+    /*transform: skew(8deg, 3deg) rotate(2deg);*/
+}
+.contactus-social-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+.contactus-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    width: 100%;
+    margin-bottom: 1.1rem;
+    padding: 0.8rem 0;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    transition: background 0.2s, transform 0.2s;
+}
+.contactus-social-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #fff;
+    -o-object-fit: contain;
+       object-fit: contain;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    margin-left: 12px;      /* Add this line for spacing from the left edge */
+    margin-right: 5px;     /* Adjust this value for spacing between icon and text */
+}
+.contactus-social-btn--fb {
+    background: #1877f3;
+}
+.contactus-social-btn--ig {
+    background: linear-gradient(90deg, #515bd4, #8134af, #c22, #f44, #fd5, #fca);
+    /*(90deg, #515bd4, #8134af, #c22, #f44, #fd5, #fca);
+    (90deg, #fd5, #fca, #f44, #c22, #8134af, #515bd4);*/
+}
+.contactus-social-btn--mail {
+    background: #82c8e5;
+}
+.contactus-social-btn:hover {
+    transform: scale(1.04) translateY(-2px);
+    -webkit-filter: brightness(1.08);
+            filter: brightness(1.08);
+}
+
+@media (max-width: 900px) {
+    .contactus-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .contactus-form-box, .contactus-social-box {
+        max-width: 95vw;
+        min-width: 0;
+        width: 100%;
+        transform: none;
+    }
+}
