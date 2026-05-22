@@ -20,10 +20,6 @@
                 <button class="main-btn">EggSheld</button>
                 <button class="main-btn">About Us</button>
             </div>
-            <div class="sub-buttons">
-                <button class="sub-btn">Login here!</button>
-                <button class="sub-btn">Sign Up here!</button>
-            </div>
         </div>
 
         <?= $this->include('components/footer') ?>

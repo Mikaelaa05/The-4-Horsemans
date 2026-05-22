@@ -176,3 +176,50 @@ body {
     .footer-logos { gap: 1.5rem; }
 }
 
+.navbar-account-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.navbar-account-dropdown .arrow {
+    display: inline-block;
+    margin-left: 0.5em;
+    transition: transform 0.2s;
+}
+
+.navbar-account-dropdown:hover .arrow,
+.navbar-account-dropdown:focus-within .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #222;
+    min-width: 140px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    border-radius: 0 0 8px 8px;
+    z-index: 20;
+    padding: 0.5em 0;
+}
+
+.navbar-account-dropdown:hover .dropdown-menu,
+.navbar-account-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    color: #fff;
+    padding: 0.7em 1.5em;
+    display: block;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: #ffe066;
+    color: #222;
+}

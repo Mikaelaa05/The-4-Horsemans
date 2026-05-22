@@ -22,6 +22,9 @@ COPY . /var/www/html
 # Set permissions for writable directory
 RUN chown -R www-data:www-data /var/www/html/writable
 
+RUN apt-get update && apt-get install -y libpq-dev \
+    && docker-php-ext-install pgsql pdo_pgsql
+
 WORKDIR /var/www/html
 
 EXPOSE 80

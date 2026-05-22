@@ -13,19 +13,18 @@ services:
       - APACHE_DOCUMENT_ROOT=/var/www/html/public
 
   db:
-    image: mysql:8.0
-    container_name: the4horsemans-mysql
+    image: postgres:16
+    container_name: the4horsemans-postgres
     restart: always
     environment:
-      MYSQL_DATABASE: the4horsemans_db
-      MYSQL_USER: horsemans_user
-      MYSQL_PASSWORD: horsemans_pass
-      MYSQL_ROOT_PASSWORD: rootpass
+      POSTGRES_DB: the4horsemans_db
+      POSTGRES_USER: the4horsemans_mika
+      POSTGRES_PASSWORD: katsuragi6767
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
-      - the4horsemans-mysql:/var/lib/mysql
+      - the4horsemans-postgres:/var/lib/postgresql/data
 
 volumes:
-  the4horsemans-mysql:
+  the4horsemans-postgres:
     driver: local
