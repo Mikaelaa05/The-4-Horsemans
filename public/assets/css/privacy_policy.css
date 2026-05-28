@@ -27,7 +27,7 @@
     max-width: 900px;
     width: 90%;
     margin: 0 auto;
-    transform: skew(-6deg, -2deg) rotate(-2deg);
+    /*transform: skew(-6deg, -2deg) rotate(-2deg);*/
     display: flex;
     align-items: center;
     justify-content: center;
@@ -38,7 +38,7 @@
     font-size: 1.35rem;
     line-height: 1.7;
     text-align: center;
-    transform: skew(6deg, 2deg) rotate(2deg); /* Unskew the text inside the box */
+    /*transform: skew(6deg, 2deg) rotate(2deg); /* Unskew the text inside the box */
 }
 
 @media (max-width: 700px) {
