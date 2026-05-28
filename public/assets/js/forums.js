@@ -21,3 +21,44 @@ document.addEventListener('click', function(e) {
         document.querySelectorAll('.post-menu').forEach(menu => menu.style.display = 'none');
     }
 });
+
+// Toggle Reply Input Area Visibility Sheet
+function toggleReplyForm(button) {
+    // Find the hidden container relative to the clicked button block inside the parent container structure
+    const postContent = button.closest('.post-content');
+    const replyFormContainer = postContent.querySelector('.reply-form-container');
+    
+    if (replyFormContainer.style.display === 'none') {
+        replyFormContainer.style.display = 'block';
+        replyFormContainer.querySelector('textarea').focus();
+    } else {
+        replyFormContainer.style.display = 'none';
+    }
+}
+
+// Handle Liked Interactions via Fetch Async Requests
+function toggleLike(postId, buttonElement) {
+    fetch(`/forums/like/${postId}`, {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            const countSpan = buttonElement.querySelector('.like-count');
+            countSpan.textContent = data.likes_count;
+            
+            // Visual feedback toggle
+            if (data.action === 'liked') {
+                buttonElement.style.background = '#ffe066';
+            } else {
+                buttonElement.style.background = '#f0f0f0';
+            }
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => console.error('Error tracking interaction data query:', error));
+}
