@@ -14,7 +14,6 @@
         <?= $this->include('components/navbar') ?>
 
         <div class="forums-container">
-            <!-- Left: Add Post Form -->
             <div class="forums-left">
                 <form action="/forums/post" method="post" class="add-post-form">
                     <div class="form-title">Add Post!</div>
@@ -26,7 +25,6 @@
                 </form>
             </div>
 
-            <!-- Right: Forum Posts -->
             <div class="forums-right">
                 <form class="forums-searchbar" method="get" action="/forums">
                     <input type="text" name="q" placeholder="Search post..." value="<?= esc($searchQuery ?? '') ?>">
@@ -60,10 +58,24 @@
                                         <span class="post-date">Posted on
                                             <?= date('F j, Y', strtotime($post->created_at)) ?></span>
                                         <div class="post-actions">
-                                            <button class="reply-btn">+ Reply</button>
-                                            <button class="like-btn">👍 <span class="like-count">2</span></button>
+                                            <button class="reply-btn" onclick="toggleReplyForm(this)">+ Reply</button>
+
+                                            <button class="like-btn" onclick="toggleLike(<?= $post->id ?>, this)">
+                                                👍 <span class="like-count"><?= $post->likes_count ?? 0 ?></span>
+                                            </button>
                                         </div>
                                     </div>
+
+                                    <div class="reply-form-container" style="display: none; margin-top: 1.5rem;">
+                                        <form action="/forums/reply" method="post" class="inline-reply-form">
+                                            <input type="hidden" name="parent_topic" value="<?= esc($post->topic) ?>">
+                                            <textarea name="message" placeholder="Type your reply here..." required></textarea>
+                                            <div style="text-align: right;">
+                                                <button type="submit" class="inline-send-btn">Send!</button>
+                                            </div>
+                                        </form>
+                                    </div>
+
                                 </div>
                             </div>
                         <?php endforeach; ?>
