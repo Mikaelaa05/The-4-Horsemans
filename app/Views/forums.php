@@ -5,21 +5,79 @@
         <meta charset="UTF-8">
         <title>Forums - The 4 Horsemans!</title>
         <link rel="stylesheet" href="/assets/css/main.css">
+        <link rel="stylesheet" href="/assets/css/forums.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
             rel="stylesheet">
     </head>
 
     <body>
-
         <?= $this->include('components/navbar') ?>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <div class="main-title">Forums!</div>
+        <div class="forums-container">
+            <!-- Left: Add Post Form -->
+            <div class="forums-left">
+                <form action="/forums/post" method="post" class="add-post-form">
+                    <div class="form-title">Add Post!</div>
+                    <label for="topic">Topic</label>
+                    <input type="text" name="topic" id="topic" placeholder="Enter topic here..." required>
+                    <label for="message">What do you want to tell us?</label>
+                    <textarea name="message" id="message" placeholder="Type your message here..." required></textarea>
+                    <button type="submit" class="send-btn">Send!</button>
+                </form>
+            </div>
+
+            <!-- Right: Forum Posts -->
+            <div class="forums-right">
+                <form class="forums-searchbar" method="get" action="/forums">
+                    <input type="text" name="q" placeholder="Search post..." value="<?= esc($searchQuery ?? '') ?>">
+                    <button type="submit" class="search-btn" title="Search">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" stroke="#222" stroke-width="2" fill="none" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#222" stroke-width="2" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="forums-posts">
+                    <?php if (!empty($posts)): ?>
+                        <?php foreach ($posts as $post): ?>
+                            <div class="forum-post<?= $post->user_id == $currentUserId ? ' own-post' : '' ?>">
+                                <div class="post-profile">
+                                    <img class="profile-pic"
+                                        src="<?= $post->profile_picture ? esc($post->profile_picture) : '/assets/img/Eggatha EggSheld New No BG.png' ?>"
+                                        alt="Profile">
+                                    <div class="username"><?= esc($post->username) ?></div>
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-header">
+                                        <div class="post-topic"><?= esc($post->topic) ?></div>
+                                        <button class="post-menu-btn" onclick="showMenu(this)">&#8942;</button>
+                                        <div class="post-menu">
+                                            <a href="#" class="report-btn" onclick="reportPost(<?= $post->id ?>)">Report</a>
+                                        </div>
+                                    </div>
+                                    <div class="post-message"><?= nl2br(esc($post->message)) ?></div>
+                                    <div class="post-footer">
+                                        <span class="post-date">Posted on
+                                            <?= date('F j, Y', strtotime($post->created_at)) ?></span>
+                                        <div class="post-actions">
+                                            <button class="reply-btn">+ Reply</button>
+                                            <button class="like-btn">👍 <span class="like-count">2</span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div style="color:#fff; font-size:1.2rem; margin-top:2rem; text-align: center;">No posts yet. Be the
+                            first to post!
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
 
         <?= $this->include('components/footer') ?>
-
+        <script src="/assets/js/forums.js"></script>
     </body>
 
 </html>
