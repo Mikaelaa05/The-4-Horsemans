@@ -13,8 +13,12 @@ class Forums extends BaseController
 
         $db = \Config\Database::connect();
         $builder = $db->table('forum_posts');
-        $builder->select('forum_posts.*, users.username, users.profile_picture, users.id as user_id');
+
+        // Select posts and aggregate total likes from the forum_likes table
+        $builder->select('forum_posts.*, users.username, users.profile_picture, users.id as user_id, COUNT(forum_likes.id) as likes_count');
         $builder->join('users', 'users.id = forum_posts.user_id');
+        $builder->join('forum_likes', 'forum_likes.post_id = forum_posts.id', 'left');
+
         $q = $this->request->getGet('q');
         if ($q) {
             $builder->groupStart()
@@ -22,6 +26,8 @@ class Forums extends BaseController
                 ->orLike('forum_posts.message', $q)
                 ->groupEnd();
         }
+
+        $builder->groupBy('forum_posts.id, users.id');
         $builder->orderBy('forum_posts.created_at', 'DESC');
         $posts = $builder->get()->getResult();
 
@@ -30,9 +36,10 @@ class Forums extends BaseController
             'currentUserId' => $session->get('user_id'),
             'currentUsername' => $session->get('username'),
             'currentProfilePic' => $session->get('profile_picture'),
-            'searchQuery' => $q // <-- Add this line
+            'searchQuery' => $q
         ]);
     }
+
     public function post()
     {
         $session = session();
@@ -40,7 +47,6 @@ class Forums extends BaseController
             return redirect()->to('/login')->with('error', 'You must be logged in to post.');
         }
 
-        $validation = \Config\Services::validation();
         $rules = [
             'topic' => 'required|min_length[3]|max_length[255]',
             'message' => 'required|min_length[1]'
@@ -59,5 +65,71 @@ class Forums extends BaseController
         ]);
 
         return redirect()->to('/forums')->with('success', 'Post added!');
+    }
+
+    public function reply()
+    {
+        $session = session();
+        if (!$session->get('isLoggedIn')) {
+            return redirect()->to('/login')->with('error', 'You must be logged in to reply.');
+        }
+
+        $rules = [
+            'message' => 'required|min_length[1]',
+            'parent_topic' => 'required'
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->to('/forums')->with('error', 'Reply message cannot be empty.');
+        }
+
+        // Prepend "Re:: " to the original topic string
+        $originalTopic = $this->request->getPost('parent_topic');
+        $replyTopic = str_starts_with($originalTopic, 'Re:: ') ? $originalTopic : 'Re:: ' . $originalTopic;
+
+        $db = \Config\Database::connect();
+        $db->table('forum_posts')->insert([
+            'user_id' => $session->get('user_id'),
+            'topic' => $replyTopic,
+            'message' => $this->request->getPost('message'),
+            'created_at' => date('Y-m-d H:i:s')
+        ]);
+
+        return redirect()->to('/forums')->with('success', 'Reply posted successfully!');
+    }
+
+    public function like($postId)
+    {
+        $session = session();
+        if (!$session->get('isLoggedIn')) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'Login required']);
+        }
+
+        $db = \Config\Database::connect();
+        $userId = $session->get('user_id');
+
+        // Check if the user already liked this post
+        $likeCheck = $db->table('forum_likes')
+            ->where(['user_id' => $userId, 'post_id' => $postId])
+            ->get()
+            ->getRow();
+
+        if ($likeCheck) {
+            // Unlike if already present
+            $db->table('forum_likes')->where(['user_id' => $userId, 'post_id' => $postId])->delete();
+            $action = 'unliked';
+        } else {
+            // Add new entry if not liked yet
+            $db->table('forum_likes')->insert([
+                'user_id' => $userId,
+                'post_id' => $postId
+            ]);
+            $action = 'liked';
+        }
+
+        // Get the updated count
+        $count = $db->table('forum_likes')->where('post_id', $postId)->countAllResults();
+
+        return $this->response->setJSON(['status' => 'success', 'action' => $action, 'likes_count' => $count]);
     }
 }
