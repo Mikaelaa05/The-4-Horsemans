@@ -10,6 +10,8 @@ $routes->get('eggsheld', 'EggSheld::index');
 $routes->get('about_us', 'About_Us::index');
 $routes->get('forums', 'Forums::index');
 $routes->post('forums/post', 'Forums::post');
+$routes->post('forums/reply', 'Forums::reply');
+$routes->get('forums/like/(:num)', 'Forums::like/$1');
 $routes->get('my_account_management', 'My_Account_Management::index');
 $routes->get('contact_us', 'Contact_Us::index');
 $routes->get('admin_panel', 'Admin_Panel::index');
