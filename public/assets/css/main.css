@@ -15,6 +15,7 @@ body {
     min-height: 100vh;
     color: #222;
 }
+
 .navbar {
     display: flex;
     align-items: center;
@@ -26,10 +27,12 @@ body {
     top: 0;
     z-index: 10;
 }
+
 .navbar-left {
     display: flex;
     align-items: center;
 }
+
 .navbar-logo {
     width: 48px;
     height: 48px;
@@ -39,16 +42,19 @@ body {
     -o-object-fit: cover;
        object-fit: cover;
 }
+
 .navbar-title {
     font-family: 'Luckiest Guy', cursive;
     font-size: 2rem;
     color: #fff;
     letter-spacing: 1px;
 }
+
 .navbar-links {
     display: flex;
     gap: 2rem;
 }
+
 .navbar-link {
     color: #fff;
     text-decoration: none;
@@ -57,10 +63,12 @@ body {
     position: relative;
     transition: color 0.2s;
 }
+
 .navbar-link.active,
 .navbar-link:hover {
     color: #ffe066;
 }
+
 .navbar-link.active::after {
     content: '';
     display: block;
@@ -71,6 +79,7 @@ body {
     border-radius: 2px;
     margin-top: 2px;
 }
+
 .main-content {
     display: flex;
     flex-direction: column;
@@ -79,6 +88,7 @@ body {
     margin-top: 3rem;
     margin-bottom: 3rem;
 }
+
 .main-title {
     font-family: 'Luckiest Guy', cursive;
     font-size: 3.5rem;
@@ -86,12 +96,14 @@ body {
     margin-bottom: 2rem;
     text-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
 }
+
 .main-buttons {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
+
 .main-btn {
     font-family: 'Luckiest Guy', cursive;
     font-size: 2rem;
@@ -105,15 +117,18 @@ body {
     cursor: pointer;
     transition: transform 0.1s, box-shadow 0.1s;
 }
+
 .main-btn:hover {
     transform: translateY(-4px) scale(1.03);
     box-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #22211e;
 }
+
 .sub-buttons {
     display: flex;
     gap: 2rem;
     margin-top: 1rem;
 }
+
 .sub-btn {
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: 1.1rem;
@@ -128,52 +143,10 @@ body {
     font-weight: bold;
     transition: background 0.2s, color 0.2s;
 }
+
 .sub-btn:hover {
     background: #ffe066;
     color: #222;
-}
-.footer {
-    background: rgba(34, 34, 34, 0.85);
-    color: #fff;
-    text-align: center;
-    padding: 0.75rem 0 0.5rem 0;
-    margin-top: 4rem;
-    flex-shrink: 0;
-}
-.footer-logos {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    margin-bottom: 1rem;
-}
-.footer-logo {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: #fff;
-    -o-object-fit: cover;
-       object-fit: cover;
-}
-.footer-links {
-    margin-bottom: 0.5rem;
-}
-.footer-link {
-    color: #ffe066;
-    text-decoration: none;
-    margin: 0 1rem;
-    font-weight: bold;
-}
-.footer-link:hover {
-    text-decoration: underline;
-}
-.footer-copyright {
-    font-size: 0.95rem;
-    color: #bbb;
-}
-@media (max-width: 700px) {
-    .main-title { font-size: 2.2rem; }
-    .main-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
-    .footer-logos { gap: 1.5rem; }
 }
 
 .navbar-account-dropdown {
@@ -222,4 +195,136 @@ body {
 .dropdown-item:hover {
     background: #ffe066;
     color: #222;
+}
+
+/* ==========================================================================
+   UPDATED FIGMA INLINE FOOTER STYLES
+   ========================================================================== */
+.footer {
+    background: rgba(34, 34, 34, 0.85); /* Retains your original translucent shade */
+    color: #fff;
+    padding: 0.8rem 2rem;
+    margin-top: 4rem;
+    flex-shrink: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1400px;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.footer-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fff;
+    -o-object-fit: cover;
+       object-fit: cover;
+    flex-shrink: 0;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.footer-divider {
+    color: #fff;
+    opacity: 0.6;
+    font-weight: 300;
+}
+
+.footer-link-item {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.footer-link-item:hover {
+    color: #ffe066;
+    text-decoration: underline;
+}
+
+.footer-contact-label {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s, transform 0.2s;
+}
+
+/* Hover effects matching social platforms */
+.social-icon.facebook:hover {
+    color: #1877f2;
+}
+
+.social-icon.instagram:hover {
+    color: #c13584;
+}
+
+.social-icon.gmail:hover {
+    color: #ea4335;
+}
+
+.social-icon i {
+    font-size: 1.2rem;
+}
+
+/* Align team logo perfectly to the right border */
+.team-logo-right {
+    margin-left: auto; 
+}
+
+/* Responsive breakdowns */
+@media (max-width: 1050px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    .footer-socials {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+    .footer-divider {
+        display: none;
+    }
+    .team-logo-right {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .main-title { font-size: 2.2rem; }
+    .main-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
 }
