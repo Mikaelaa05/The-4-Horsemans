@@ -3,7 +3,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 -- USERS
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(32) UNIQUE NOT NULL,
+    username VARCHAR(32) NOT NULL, -- Removed UNIQUE from here
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     profile_picture VARCHAR(255),
@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS users (
     status VARCHAR(20) NOT NULL DEFAULT 'active', -- active, suspended, banned, deleted
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- PARTIAL UNIQUE INDEX: Enforces unique usernames ONLY for non-deleted users.
+-- This lets multiple accounts safely take on the 'deleted-user' tag when they close their accounts!
+CREATE UNIQUE INDEX IF NOT EXISTS users_username_unique_active 
+ON users (username) 
+WHERE status != 'deleted';
 
 -- FORUM POSTS
 CREATE TABLE IF NOT EXISTS forum_posts (

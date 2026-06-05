@@ -9,10 +9,11 @@ $db = new PDO(
 $users = require __DIR__ . '/users.staticData.php';
 
 foreach ($users as $user) {
+    // UPDATED: Added target index inference matching our partial unique index
     $stmt = $db->prepare("
         INSERT INTO users (username, email, password_hash, account_type, status)
         VALUES (:username, :email, crypt(:password, gen_salt('bf')), :account_type, :status)
-        ON CONFLICT (username) DO NOTHING
+        ON CONFLICT (username) WHERE status != 'deleted' DO NOTHING
     ");
     $stmt->execute([
         ':username' => $user['username'],

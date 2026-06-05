@@ -121,16 +121,22 @@ class My_Account_Management extends BaseController
     {
         $userModel = new UserModel();
 
-        /* Because your database tables use constraints like:
-           "REFERENCES users(id) ON DELETE CASCADE"
-           We don't need to write manual cleanups for posts, replies, likes, or reports!
-           PostgreSQL cleans the entire user footprint automatically when the profile is deleted.
+        /* REDDIT-STYLE DELETION (Soft Scrub):
+           We leave the record in place to preserve foreign key chains (posts, replies), 
+           but scrub everything identifiable. 
         */
-        $userModel->delete($this->userId);
+        $userModel->update($this->userId, [
+            'username' => 'deleted-user',
+            // Appending time and ID prevents any accidental email clash while freeing their old email address
+            'email' => 'deleted_' . time() . '_' . $this->userId . '@deleted.com',
+            'password_hash' => 'DELETED_' . bin2hex(random_bytes(16)),
+            'profile_picture' => '', // Turns their avatar blank
+            'status' => 'deleted'
+        ]);
 
         // Wipe session context completely
         $this->session->destroy();
 
-        return redirect()->to('/')->with('success', 'Your account and all your forum data have been deleted.');
+        return redirect()->to('/')->with('success', 'Your account has been deleted. Your forum posts have been anonymized.');
     }
 }

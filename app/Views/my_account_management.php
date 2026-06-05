@@ -143,8 +143,8 @@
                     <div class="mgmt-card danger-zone-card">
                         <h2 class="card-heading text-red">Danger Zone</h2>
                         <p class="danger-notice-text">
-                            Deleting your account is permanent. Doing so will completely wipe your user credentials
-                            along with <strong>all forum posts</strong> you have submitted.
+                            Deleting your account is permanent. Doing so will completely wipe your personal credentials,
+                            but your <strong>forum posts will remain</strong> under the name "deleted-user".
                         </p>
                         <button type="button" id="trigger-delete-modal-btn" class="mgmt-btn delete-btn">Delete
                             Account</button>
@@ -158,12 +158,12 @@
             <div class="modal-window-box">
                 <h3 class="modal-title">Are you absolutely sure?</h3>
                 <p class="modal-warning-body">
-                    This action cannot be undone. Your profile records will be permanently erased, and all related posts
-                    made across the boards will be completely removed.
+                    This action cannot be undone. Your profile credentials will be permanently erased.
+                    Your posts and replies will remain on the boards but will be anonymized under "deleted-user".
                 </p>
                 <form action="/my-account/delete-profile" method="POST" class="modal-action-row">
                     <button type="button" id="close-modal-btn" class="modal-btn cancel-btn">Cancel</button>
-                    <button type="submit" class="modal-btn confirm-destruction-btn">Yes, Delete Everything</button>
+                    <button type="submit" class="modal-btn confirm-destruction-btn">Yes, Delete My Account</button>
                 </form>
             </div>
         </div>
