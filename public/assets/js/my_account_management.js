@@ -21,6 +21,23 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // --- Form Actions Prompt Confirmations ---
+    const confirmForms = document.querySelectorAll('.confirm-required-form');
+    confirmForms.forEach(form => {
+        form.addEventListener('submit', function (event) {
+            // Read custom text warning configured inside HTML data element fields
+            const explicitPromptMsg = this.getAttribute('data-message') || "Confirm changes?";
+            
+            // Native Yes/No prompt modal intercept step
+            const userConfirmedChoice = confirm(explicitPromptMsg);
+            
+            // If the user clicks "No" (Cancel), stop form execution sequence right here
+            if (!userConfirmedChoice) {
+                event.preventDefault();
+            }
+        });
+    });
+
     // --- Danger Zone Account Deletion Validation Modals Logic ---
     const triggerBtn = document.getElementById('trigger-delete-modal-btn');
     const cancelModalBtn = document.getElementById('close-modal-btn');

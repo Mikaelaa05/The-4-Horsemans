@@ -14,18 +14,27 @@
 
         <?= $this->include('components/navbar') ?>
 
-        <!-- Main Account Management Wrapper Section -->
+        <?php if (session()->getFlashdata('success')) : ?>
+            <div class="flash-alert flash-success">
+                <?= esc(session()->getFlashdata('success')) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (session()->getFlashdata('error')) : ?>
+            <div class="flash-alert flash-error">
+                <?= esc(session()->getFlashdata('error')) ?>
+            </div>
+        <?php endif; ?>
+
         <main class="account-mgmt-container">
             <h1 class="main-title text-center">My Account Management</h1>
 
             <div class="mgmt-grid-layout">
                 
-                <!-- Left Column: Primary Data Inputs -->
                 <div class="mgmt-column">
-                    <!-- Update Username Card -->
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Username</h2>
-                        <form action="/my-account/update-username" method="POST" class="mgmt-form">
+                        <form action="/my-account/update-username" method="POST" class="mgmt-form confirm-required-form" data-message="Are you sure you want to change your username?">
                             <div class="input-group">
                                 <label for="username">New Username</label>
                                 <input type="text" id="username" name="username" value="<?= esc($username) ?>" required autocomplete="off">
@@ -34,10 +43,9 @@
                         </form>
                     </div>
 
-                    <!-- Update Email Card -->
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Email Address</h2>
-                        <form action="/my-account/update-email" method="POST" class="mgmt-form">
+                        <form action="/my-account/update-email" method="POST" class="mgmt-form confirm-required-form" data-message="Are you sure you want to change your email address?">
                             <div class="input-group">
                                 <label for="email">New Email Address</label>
                                 <input type="email" id="email" name="email" value="<?= esc($email) ?>" required autocomplete="off">
@@ -46,10 +54,9 @@
                         </form>
                     </div>
 
-                    <!-- Update Password Card -->
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Password</h2>
-                        <form action="/my-account/update-password" method="POST" class="mgmt-form">
+                        <form action="/my-account/update-password" method="POST" class="mgmt-form confirm-required-form" data-message="Are you sure you want to update your password?">
                             <div class="input-group">
                                 <label for="current_password">Current Password</label>
                                 <input type="password" id="current_password" name="current_password" required>
@@ -63,20 +70,15 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Curated Character Profile Selection & Critical Settings Actions -->
                 <div class="mgmt-column">
-                    <!-- Forum Profile Picture Selector Card -->
                     <div class="mgmt-card center-contents">
                         <h2 class="card-heading">Select an EggSheld character!</h2>
                         
-                        <form action="/my-account/update-avatar" method="POST" class="mgmt-form width-100">
-                            <!-- Hidden tracking element containing the final selected state string value -->
+                        <form action="/my-account/update-avatar" method="POST" class="mgmt-form width-100 confirm-required-form" data-message="Are you sure you want to change your profile picture?">
                             <input type="hidden" id="selected-avatar-path" name="selected_avatar" value="<?= esc($avatar) ?>">
                             
-                            <!-- Profile Grid Alignment Mapping -->
                             <div class="avatar-selection-grid">
                                 
-                                <!-- Shelldon Card -->
                                 <div class="avatar-option-card <?= ($avatar == '/assets/img/Shelldon EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Shelldon EggSheld Color.png">
                                     <div class="avatar-img-frame">
@@ -85,7 +87,6 @@
                                     <div class="avatar-label-text">Shelldon</div>
                                 </div>
 
-                                <!-- Eggsy Card -->
                                 <div class="avatar-option-card <?= ($avatar == '/assets/img/Eggsy EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Eggsy EggSheld Color.png">
                                     <div class="avatar-img-frame">
@@ -94,7 +95,6 @@
                                     <div class="avatar-label-text">Eggsy</div>
                                 </div>
 
-                                <!-- Eggward Card -->
                                 <div class="avatar-option-card <?= ($avatar == '/assets/img/Eggward EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Eggward EggSheld Color.png">
                                     <div class="avatar-img-frame">
@@ -103,7 +103,6 @@
                                     <div class="avatar-label-text">Eggward</div>
                                 </div>
 
-                                <!-- Eggwin Card -->
                                 <div class="avatar-option-card <?= ($avatar == '/assets/img/Eggwin EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Eggwin EggSheld Color.png">
                                     <div class="avatar-img-frame">
@@ -112,7 +111,6 @@
                                     <div class="avatar-label-text">Eggwin</div>
                                 </div>
 
-                                <!-- Megg Card -->
                                 <div class="avatar-option-card <?= ($avatar == '/assets/img/Megg EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Megg EggSheld Color.png">
                                     <div class="avatar-img-frame">
@@ -121,8 +119,7 @@
                                     <div class="avatar-label-text">Megg</div>
                                 </div>
 
-                                <!-- Eggatha Card -->
-                                <div class="avatar-option-card <?= ($avatar == '/assets/img/Eggatha EggSheld New.png') ? 'active-selection' : '' ?>" 
+                                <div class="avatar-option-card <?= ($avatar == '/assets/img/Eggatha EggSheld Color.png') ? 'active-selection' : '' ?>" 
                                      data-filename="/assets/img/Eggatha EggSheld Color.png">
                                     <div class="avatar-img-frame">
                                         <img src="/assets/img/Eggatha EggSheld Color.png" alt="Eggatha">
@@ -136,7 +133,6 @@
                         </form>
                     </div>
 
-                    <!-- Danger Zone Account Erasure Card -->
                     <div class="mgmt-card danger-zone-card">
                         <h2 class="card-heading text-red">Danger Zone</h2>
                         <p class="danger-notice-text">
@@ -149,7 +145,6 @@
             </div>
         </main>
 
-        <!-- Dynamic Modal Window overlay for validation loop verification on accounts removal -->
         <div class="modal-overlay hidden" id="account-deletion-modal">
             <div class="modal-window-box">
                 <h3 class="modal-title">Are you absolutely sure?</h3>
