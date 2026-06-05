@@ -85,7 +85,7 @@
 
                             <div class="avatar-selection-grid">
 
-                                <div class="avatar-option-card <?= ($avatar == '/assets/img/Shelldon EggSheld Color.png') ? 'active-selection' : '' ?>"
+                                <div class="avatar-option-card <?= ($avatar == '/assets/img/Shelldon EggSheld Color.png' || empty($avatar) || $avatar === '/assets/img/blank-avatar.png') ? 'active-selection' : '' ?>"
                                     data-filename="/assets/img/Shelldon EggSheld Color.png">
                                     <div class="avatar-img-frame">
                                         <img src="/assets/img/Shelldon EggSheld Color.png" alt="Shelldon">
@@ -161,7 +161,7 @@
                     This action cannot be undone. Your profile credentials will be permanently erased.
                     Your posts and replies will remain on the boards but will be anonymized under "deleted-user".
                 </p>
-                <form action="/my-account/delete-profile" method="POST" class="modal-action-row">
+                <form action="/my-account/delete-account" method="POST" class="modal-action-row">
                     <button type="button" id="close-modal-btn" class="modal-btn cancel-btn">Cancel</button>
                     <button type="submit" class="modal-btn confirm-destruction-btn">Yes, Delete My Account</button>
                 </form>

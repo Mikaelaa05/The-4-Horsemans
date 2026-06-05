@@ -123,14 +123,14 @@ class My_Account_Management extends BaseController
 
         /* REDDIT-STYLE DELETION (Soft Scrub):
            We leave the record in place to preserve foreign key chains (posts, replies), 
-           but scrub everything identifiable. 
+           but scrub everything identifiable and map the neutral blank avatar asset path.
         */
         $userModel->update($this->userId, [
             'username' => 'deleted-user',
             // Appending time and ID prevents any accidental email clash while freeing their old email address
             'email' => 'deleted_' . time() . '_' . $this->userId . '@deleted.com',
             'password_hash' => 'DELETED_' . bin2hex(random_bytes(16)),
-            'profile_picture' => '', // Turns their avatar blank
+            'profile_picture' => '/assets/img/blank-avatar.png', // UPDATED: Points directly to your new asset file
             'status' => 'deleted'
         ]);
 
