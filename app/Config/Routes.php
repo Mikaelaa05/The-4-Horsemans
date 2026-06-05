@@ -24,8 +24,11 @@ $routes->get('my-account', 'My_Account_Management::index');
 $routes->post('my-account/update-username', 'My_Account_Management::updateUsername');
 $routes->post('my-account/update-email', 'My_Account_Management::updateEmail');
 $routes->post('my-account/update-password', 'My_Account_Management::updatePassword');
+// Avatar updates mapping
 $routes->post('my-account/update-avatar', 'My_Account_Management::updateAvatar');
-$routes->post('my-account/delete-profile', 'My_Account_Management::deleteAccount');
+
+// Account deletion mapping
+$routes->post('my-account/delete-account', 'My_Account_Management::deleteAccount');
 
 $routes->get('contact_us', 'Contact_Us::index');
 $routes->get('admin_panel', 'Admin_Panel::index');
