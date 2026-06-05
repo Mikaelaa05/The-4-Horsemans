@@ -100,7 +100,7 @@ class My_Account_Management extends BaseController
             '/assets/img/Eggward EggSheld Color.png',
             '/assets/img/Eggwin EggSheld Color.png',
             '/assets/img/Megg EggSheld Color.png',
-            '/assets/img/Eggatha EggSheld New.png'
+            '/assets/img/Eggatha EggSheld Color.png'
         ];
 
         if (in_array($selectedAvatar, $allowedAvatars)) {
