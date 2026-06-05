@@ -1,32 +1,23 @@
 // my_account_management.js
 document.addEventListener('DOMContentLoaded', function () {
 
-    // --- Profile Picture Preview Logic ---
-    const fileInput = document.getElementById('avatar-file-input');
-    const previewDisplay = document.getElementById('avatar-preview-display');
-    const nameIndicator = document.getElementById('file-name-indicator');
+    // --- Curated Character Selection System Logic ---
+    const avatarCards = document.querySelectorAll('.avatar-option-card');
+    const hiddenAvatarInput = document.getElementById('selected-avatar-path');
 
-    if (fileInput && previewDisplay && nameIndicator) {
-        fileInput.addEventListener('change', function (event) {
-            const files = event.target.files;
-            
-            if (files && files.length > 0) {
-                const selectedFile = files[0];
+    if (avatarCards.length > 0 && hiddenAvatarInput) {
+        avatarCards.forEach(card => {
+            card.addEventListener('click', function () {
+                // Clear active-selection CSS rules from all siblings
+                avatarCards.forEach(c => c.classList.remove('active-selection'));
                 
-                // Update file name string info text
-                nameIndicator.textContent = selectedFile.name;
-
-                // Create a temporary object data URL link to inject inside image window element src
-                const objectUrl = URL.createObjectURL(selectedFile);
-                previewDisplay.src = objectUrl;
-
-                // Revoke URL memory context after loading complete path frame
-                previewDisplay.onload = () => {
-                    URL.revokeObjectURL(objectUrl);
-                };
-            } else {
-                nameIndicator.textContent = 'No file chosen';
-            }
+                // Active highlight on the clicked selection
+                this.classList.add('active-selection');
+                
+                // Pull out the filename path data value and map it straight inside hidden input text field
+                const chosenAssetFilename = this.getAttribute('data-filename');
+                hiddenAvatarInput.value = chosenAssetFilename;
+            });
         });
     }
 
