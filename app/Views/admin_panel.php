@@ -26,7 +26,8 @@
                 <div class="scroll-container-panel" id="postList">
                     <?php if (!empty($reported_posts)): ?>
                         <?php foreach ($reported_posts as $post): ?>
-                            <div class="post-management-wrapper" data-topic="<?= esc($post['topic']) ?>">
+                            <div class="post-management-wrapper" data-id="<?= $post['id'] ?>"
+                                data-topic="<?= esc($post['topic']) ?>">
 
                                 <div class="forum-admin-card">
 
@@ -43,14 +44,21 @@
                                         <div class="bubble-header-row">
                                             <div class="bubble-post-title">
                                                 <?= esc($post['topic']) ?>
-                                                <span
-                                                    style="font-size: 0.8rem; font-weight: normal; opacity: 0.85; margin-left: 5px; font-family: 'Montserrat', sans-serif;">(Post
-                                                    ID: #<?= $post['id'] ?>)</span>
                                             </div>
                                         </div>
                                         <div class="bubble-post-text-area">
                                             <div class="bubble-post-text">
                                                 <?= nl2br(esc($post['message'])) ?>
+                                            </div>
+
+                                            <div class="bubble-post-footer">
+                                                <div class="post-footer-date">
+                                                    <?= date('F j, Y, g:i a', strtotime($post['created_at'])) ?>
+                                                </div>
+                                                <div class="post-footer-likes">
+                                                    👍 <span
+                                                        class="like-counter-val"><?= isset($post['likes_count']) ? (int) $post['likes_count'] : 0 ?></span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

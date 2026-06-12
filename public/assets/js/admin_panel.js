@@ -169,4 +169,34 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // --- Dynamic Live Like Counter Synchronizer Engine ---
+    function syncLiveCounters() {
+        fetch('/admin_panel/getLiveCounters', {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(res => {
+            if (res.ok) return res.json();
+        })
+        .then(data => {
+            if (data && data.status === 'success' && data.counters) {
+                Object.keys(data.counters).forEach(postId => {
+                    // Find the respective post card wrapper by its data-id attribute matching the database index
+                    const wrapper = document.querySelector(`.post-management-wrapper[data-id="${postId}"]`);
+                    if (wrapper) {
+                        const countSpan = wrapper.querySelector('.like-counter-val');
+                        if (countSpan && parseInt(countSpan.textContent) !== data.counters[postId]) {
+                            // Synchronize UI view values smoothly without interrupting administration views
+                            countSpan.textContent = data.counters[postId];
+                        }
+                    }
+                });
+            }
+        })
+        .catch(err => console.error("Dynamic counter sync tracking error:", err));
+    }
+
+    // Automatically check for updated metrics across user actions every 5 seconds
+    setInterval(syncLiveCounters, 5000);
 });

@@ -164,7 +164,7 @@ body {
 /* Card Content Bubble containing the red headers and posts texts */
 .card-bubble-content {
     flex: 1;
-    background-color: #D83A3A; /* Restored previous solid red theme coloring styling */
+    background-color: #ff4d4d; /* Updated to match the high-quality vibrant red shade */
     border: 4px solid #000;
     border-radius: 14px;
     padding: 0;
@@ -183,25 +183,49 @@ body {
     font-family: 'Luckiest Guy', cursive;
     font-size: 1.5rem;
     margin: 0;
-    color: #ffe066; /* Yellow title font text matches forums look exactly */
+    color: #000000; /* Post Title color synchronized back to solid black */
     letter-spacing: 0.5px;
-    -webkit-text-stroke: 1px #000;
 }
 
 /* White message content section bubble lower internal tracking grid */
 .bubble-post-text-area {
     background-color: #fff;
     padding: 20px;
-    min-height: 60px;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .bubble-post-text {
     font-size: 1.05rem;
-    font-weight: normal;
+    font-weight: bold; /* Body text forced to Bold */
     color: #000;
-    margin: 0;
+    margin: 0 0 15px 0;
     line-height: 1.5;
-    font-family: sans-serif;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Bottom status tracking metadata layout row */
+.bubble-post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.post-footer-date {
+    font-style: normal;
+}
+
+.post-footer-likes {
+    background-color: #f0f0f0;
+    border: 2px solid #000;
+    padding: 2px 8px;
+    border-radius: 4px;
 }
 
 /* Detached Action Buttons Container Row Floating directly Underneath */
@@ -235,7 +259,7 @@ body {
 }
 
 .btn-detached-delete {
-    background: #D83A3A;
+    background: #ff4d4d; /* Matches updated vibrant red color theme */
     color: #fff;
 }
 
@@ -259,7 +283,7 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
-    transform: skewX(6deg); /* Reverse skew to keep text clean */
+    transform: skewX(6deg);
 }
 
 .account-profile-block .admin-username-tag {
@@ -271,7 +295,7 @@ body {
 
 /* Single Red Account Delete Button Component Elements configuration */
 .btn-account-delete-single {
-    background: #D83A3A;
+    background: #ff4d4d; /* Synchronized to match cohesive interface colors */
     color: #fff;
     padding: 10px 20px;
     font-family: 'Luckiest Guy', cursive;
@@ -283,7 +307,7 @@ body {
     text-transform: uppercase;
     width: 100%;
     margin-top: 5px;
-    transform: skewX(6deg); /* Reverse outer block skew cleanly */
+    transform: skewX(6deg);
 }
 
 .btn-account-delete-single:active {
@@ -390,7 +414,7 @@ body {
 }
 
 .double-no {
-    background-color: #D83A3A;
+    background-color: #ff4d4d;
     color: #fff;
 }
 
