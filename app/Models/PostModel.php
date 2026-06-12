@@ -21,13 +21,14 @@ class PostModel extends Model
     ];
 
     /**
-     * Pulls only reported or warned posts alongside the author's username
+     * Pulls only reported posts alongside the author's username and profile picture metadata
      */
     public function getReportedPosts()
     {
-        return $this->select('forum_posts.*, users.username')
+        return $this->select('forum_posts.*, users.username, users.profile_picture')
             ->join('users', 'users.id = forum_posts.user_id')
-            ->whereIn('forum_posts.status', ['reported', 'warned'])
+            ->where('forum_posts.status', 'reported') // 🔥 INTEGRATED FILTER DEFINITION FOR REPORT CONTAINER
+            ->orderBy('forum_posts.created_at', 'DESC')
             ->findAll();
     }
 }

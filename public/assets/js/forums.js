@@ -10,9 +10,38 @@ function showMenu(btn) {
     menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
 }
 
+/**
+ * 🔥 INTEGRATED FUNCTION TO POST NETWORK FETCH QUERIES TO CONTROLLER PIPELINES
+ */
 function reportPost(postId) {
     event.preventDefault();
-    alert('Report functionality coming soon! Post ID: ' + postId);
+    
+    if (!confirm("Are you sure you want to report this forum post to administration?")) {
+        return;
+    }
+
+    // Direct asynchronous backend transmission execution
+    fetch(`/forums/report/${postId}`, {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('Success! This post has been transferred over to Post Management review.');
+            
+            // Clean up: Auto-collapse the popup context utility option menu layout
+            document.querySelectorAll('.post-menu').forEach(menu => menu.style.display = 'none');
+        } else {
+            alert('Execution Failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error handling administrative reporting pipeline network trace:', error);
+        alert('An server authentication error trace occurred while submitting the operation.');
+    });
 }
 
 // Hide menus when clicking outside

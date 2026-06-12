@@ -61,9 +61,9 @@ class Forums extends BaseController
             'user_id' => $session->get('user_id'),
             'topic' => $this->request->getPost('topic'),
             'message' => $this->request->getPost('message'),
-            'created_at' => date('Y-m-d H:i:s')
+            'created_at' => date('Y-m-d H:i:s'),
+            'status' => 'active'
         ]);
-
         return redirect()->to('/forums')->with('success', 'Post added!');
     }
 
@@ -92,9 +92,9 @@ class Forums extends BaseController
             'user_id' => $session->get('user_id'),
             'topic' => $replyTopic,
             'message' => $this->request->getPost('message'),
-            'created_at' => date('Y-m-d H:i:s')
+            'created_at' => date('Y-m-d H:i:s'),
+            'status' => 'active'
         ]);
-
         return redirect()->to('/forums')->with('success', 'Reply posted successfully!');
     }
 
@@ -129,7 +129,41 @@ class Forums extends BaseController
 
         // Get the updated count
         $count = $db->table('forum_likes')->where('post_id', $postId)->countAllResults();
-
         return $this->response->setJSON(['status' => 'success', 'action' => $action, 'likes_count' => $count]);
+    }
+
+    /**
+     * 🔥 INTEGRATED ACTION METHOD TO ENFORCE POST REPORT TRACKING
+     */
+    public function report($postId)
+    {
+        $session = session();
+        if (!$session->get('isLoggedIn')) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                'message' => 'Authentication required. Please log in to report content.'
+            ]);
+        }
+
+        $db = \Config\Database::connect();
+
+        // Confirm the targeted post item exists
+        $postExists = $db->table('forum_posts')->where('id', $postId)->get()->getRow();
+        if (!$postExists) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                'message' => 'The target post item could not be found.'
+            ]);
+        }
+
+        // Transition status row data flag into 'reported' state
+        $db->table('forum_posts')
+            ->where('id', $postId)
+            ->update(['status' => 'reported']);
+
+        return $this->response->setJSON([
+            'status' => 'success',
+            'message' => 'Post safely reported to administration panel.'
+        ]);
     }
 }

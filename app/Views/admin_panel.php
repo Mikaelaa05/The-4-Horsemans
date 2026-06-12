@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Admin Panel - The 4 Horsemans!</title>
+        <title>Admin Panel - System Moderation Console</title>
         <link rel="stylesheet" href="/assets/css/main.css">
         <link rel="stylesheet" href="/assets/css/admin_panel.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
@@ -11,164 +11,137 @@
     </head>
 
     <body>
-
         <?= $this->include('components/navbar') ?>
 
         <div class="admin-container">
+
             <div class="admin-split-side post-management-side">
-                <h1 class="admin-main-title">Post Management</h1>
+                <h2 class="admin-main-title">POST MANAGEMENT</h2>
 
                 <div class="search-box-skew">
-                    <input type="text" id="postSearch" placeholder="Search post...">
-                    <span class="search-filter-icon">▼</span>
+                    <input type="text" id="postSearch" placeholder="Filter posts by topic description...">
+                    <span class="search-filter-icon">🔍</span>
                 </div>
 
                 <div class="scroll-container-panel" id="postList">
                     <?php if (!empty($reported_posts)): ?>
                         <?php foreach ($reported_posts as $post): ?>
-                            <?php
-                            // Clean up and normalize the user/post status string for JavaScript configuration matching
-                            $postStatus = !empty($post['status']) ? strtolower(trim($post['status'])) : 'active';
-                            ?>
-                            <div class="forum-admin-card" data-topic="<?= esc($post['topic']) ?>" data-id="<?= $post['id'] ?>">
-                                <div class="card-meta-sidebar">
-                                    <div class="admin-avatar-box">
-                                        <img src="/assets/images/avatars/<?= (!empty($post['profile_picture']) && file_exists(FCPATH . 'assets/images/avatars/' . $post['profile_picture'])) ? esc($post['profile_picture']) : 'default.png' ?>"
-                                            alt="Avatar" class="user-avatar-img">
-                                    </div>
-                                    <span class="admin-username-tag"><?= esc($post['username']) ?></span>
+                            <div class="post-management-wrapper" data-topic="<?= esc($post['topic']) ?>">
 
-                                    <div class="admin-card-vertical-actions">
-                                        <button class="btn-comic-panel btn-warn-post" data-status="<?= $postStatus ?>">
-                                            <?= ($postStatus === 'warned') ? 'Unwarn' : 'Warning' ?>
-                                        </button>
-                                        <button class="btn-comic-panel btn-delete-post btn-danger-comic">Delete</button>
-                                        <button class="btn-comic-panel btn-dismiss-post btn-neutral-comic">Dismiss</button>
-                                    </div>
-                                </div>
+                                <div class="forum-admin-card">
 
-                                <div class="card-bubble-content">
-                                    <div class="bubble-header-row">
-                                        <h3 class="bubble-post-title"><?= esc($post['topic']) ?></h3>
-                                        <span class="bubble-dots-menu">•••</span>
+                                    <div class="card-meta-sidebar">
+                                        <div class="admin-avatar-box">
+                                            <img class="user-avatar-img"
+                                                src="<?= (!empty($post['profile_picture'])) ? esc($post['profile_picture']) : '/assets/img/Eggatha EggSheld New No BG.png' ?>"
+                                                alt="User Avatar">
+                                        </div>
+                                        <div class="admin-username-tag"><?= esc($post['username']) ?></div>
                                     </div>
-                                    <p class="bubble-post-text"><?= esc($post['message']) ?></p>
-                                    <div class="bubble-footer-row">
-                                        <span class="bubble-timestamp">Posted on <?= esc($post['created_at']) ?></span>
-                                        <div class="bubble-fake-stats">
-                                            <span class="stat-reply-tag">+ Reply</span>
-                                            <span class="stat-like-tag">👍 0</span>
+
+                                    <div class="card-bubble-content">
+                                        <div class="bubble-header-row">
+                                            <div class="bubble-post-title">
+                                                <?= esc($post['topic']) ?>
+                                                <span
+                                                    style="font-size: 0.8rem; font-weight: normal; opacity: 0.85; margin-left: 5px; font-family: 'Montserrat', sans-serif;">(Post
+                                                    ID: #<?= $post['id'] ?>)</span>
+                                            </div>
+                                        </div>
+                                        <div class="bubble-post-text-area">
+                                            <div class="bubble-post-text">
+                                                <?= nl2br(esc($post['message'])) ?>
+                                            </div>
                                         </div>
                                     </div>
+
                                 </div>
+
+                                <div class="admin-detached-actions-row" data-id="<?= $post['id'] ?>">
+                                    <button class="btn-detached-mod btn-detached-dismiss btn-dismiss-post">Dismiss</button>
+                                    <button class="btn-detached-mod btn-detached-delete btn-delete-post">Delete</button>
+                                </div>
+
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <p class="empty-panel-msg">No reported posts at this time.</p>
+                        <div class="empty-panel-msg">No platform content flag records found matches.</div>
                     <?php endif; ?>
                 </div>
             </div>
 
             <div class="admin-split-side account-management-side">
-                <h1 class="admin-main-title">Account Management</h1>
+                <h2 class="admin-main-title">USER MODERATION</h2>
 
                 <div class="search-box-skew">
-                    <input type="text" id="accountSearch" placeholder="Search account...">
+                    <input type="text" id="accountSearch" placeholder="Search accounts by username...">
+                    <span class="search-filter-icon">👤</span>
                 </div>
 
                 <div class="scroll-container-panel" id="accountList">
                     <?php if (!empty($users)): ?>
                         <?php foreach ($users as $user): ?>
-                            <?php
-                            // Clean up and normalize the account status string safely
-                            $userStatus = !empty($user['status']) ? strtolower(trim($user['status'])) : 'active';
-                            ?>
-                            <div class="account-admin-card" data-username="<?= esc($user['username']) ?>"
-                                data-id="<?= $user['id'] ?>">
+                            <?php if (isset($currentUserId) && $user['id'] == $currentUserId)
+                                continue; ?>
+
+                            <div class="account-admin-card" data-id="<?= $user['id'] ?>"
+                                data-username="<?= esc($user['username']) ?>">
                                 <div class="account-profile-block">
-                                    <div class="admin-avatar-box">
-                                        <?php
-                                        $avatarFile = !empty($user['profile_picture']) ? $user['profile_picture'] : '';
-                                        if (empty($avatarFile) && !empty($user['avatar'])) {
-                                            $avatarFile = $user['avatar'];
-                                        } // adjustment just in case field names vary
-                                        ?>
-                                        <img src="/assets/images/avatars/<?= (!empty($avatarFile)) ? esc($avatarFile) : 'default.png' ?>"
-                                            alt="Avatar" class="user-avatar-img">
+                                    <div class="admin-avatar-box" style="width: 50px; height: 50px;">
+                                        <img class="user-avatar-img"
+                                            src="<?= $user['profile_picture'] ? esc($user['profile_picture']) : '/assets/img/Eggatha EggSheld New No BG.png' ?>"
+                                            alt="Avatar">
                                     </div>
-                                    <span class="admin-username-tag"><?= esc($user['username']) ?></span>
+                                    <div class="admin-username-tag"><?= esc($user['username']) ?></div>
                                 </div>
 
-                                <div class="account-buttons-grid">
-                                    <button class="btn-comic-panel btn-warn-user" data-status="<?= $userStatus ?>">
-                                        <?= ($userStatus === 'warned') ? 'Unwarn' : 'Warning' ?>
-                                    </button>
-                                    <button class="btn-comic-panel btn-suspend-user" data-status="<?= $userStatus ?>">
-                                        <?= ($userStatus === 'suspended') ? 'Unsuspend' : 'Suspend' ?>
-                                    </button>
-                                    <button class="btn-comic-panel btn-ban-user" data-status="<?= $userStatus ?>">
-                                        <?= ($userStatus === 'banned') ? 'Unban' : 'Ban' ?>
-                                    </button>
-                                    <button class="btn-comic-panel btn-delete-user btn-danger-comic">Delete</button>
+                                <div style="width: 45%;">
+                                    <button class="btn-account-delete-single btn-delete-user">Delete Account</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <p class="empty-panel-msg">No registered accounts found.</p>
+                        <div class="empty-panel-msg">No community accounts discovered under query constraints.</div>
                     <?php endif; ?>
                 </div>
             </div>
         </div>
 
-        <div id="adminModalOverlay" class="modal-overlay hidden">
+        <div class="modal-overlay hidden" id="adminModalOverlay">
             <div class="comic-modal-box">
-                <div class="comic-modal-header" id="modalHeaderTitle">SYSTEM CONFIGURATION ACTION</div>
+                <div class="comic-modal-header" id="modalHeaderTitle">MODERATION PANEL</div>
 
-                <div id="modalFormScreen">
+                <div id="modalFormScreen" class="hidden">
                     <div class="comic-modal-body">
                         <p id="modalPromptText">Specify parameters for execution:</p>
-
                         <div id="modalInputsContainer" class="hidden">
-                            <div id="reasonInputGroup" class="comic-input-group hidden">
-                                <label for="actionReason">Reason for Action <span style="color:red">*</span>:</label>
+                            <div class="comic-input-group hidden" id="reasonInputGroup">
+                                <label for="actionReason">📋 System Tracking Reason Log:</label>
                                 <input type="text" id="actionReason"
-                                    placeholder="Type structural validation reason here...">
-                            </div>
-                            <div id="durationInputGroup" class="comic-input-group hidden">
-                                <label>Suspension Term (Must specify duration) <span style="color:red">*</span>:</label>
-                                <div class="comic-duration-fields">
-                                    <input type="number" id="suspendDays" min="0" value="0"> <span>Days</span>
-                                    <input type="number" id="suspendHours" min="0" max="23" value="0">
-                                    <span>Hours</span>
-                                    <input type="number" id="suspendMinutes" min="0" max="59" value="0">
-                                    <span>Mins</span>
-                                </div>
+                                    placeholder="State rule breach specifications details...">
                             </div>
                         </div>
                     </div>
                     <div class="comic-modal-footer">
-                        <button id="modalBtnCancel" class="btn-modal-action action-cancel">CANCEL</button>
-                        <button id="modalBtnNext" class="btn-modal-action action-ok">PROCEED</button>
+                        <button class="btn-modal-action action-cancel" id="modalBtnCancel">CANCEL</button>
+                        <button class="btn-modal-action action-ok" id="modalBtnNext">NEXT STEP</button>
                     </div>
                 </div>
 
                 <div id="modalConfirmScreen" class="hidden">
-                    <div class="comic-modal-body text-center" style="text-align: center;">
-                        <h2 style="color: #000; font-family: 'Luckiest Guy'; font-size: 2rem; margin-bottom: 15px;">ARE
-                            YOU ABSOLUTELY SURE?</h2>
-                        <p id="modalFinalConfirmText">Review execution pipeline parameters carefully before
-                            confirmation.</p>
+                    <div class="comic-modal-body text-center">
+                        <p id="modalFinalConfirmText">Are you certain you want to commit this administrative action
+                            profile update?</p>
                     </div>
-                    <div class="comic-modal-footer" style="justify-content: center; gap: 25px;">
-                        <button id="modalBtnNo" class="btn-double-confirm double-no">🔴 NO</button>
-                        <button id="modalBtnYes" class="btn-double-confirm double-yes">🟢 YES</button>
+                    <div class="comic-modal-footer" style="justify-content: center; gap: 20px;">
+                        <button class="btn-double-confirm double-no" id="modalBtnNo">NO</button>
+                        <button class="btn-double-confirm double-yes" id="modalBtnYes">YES</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <?= $this->include('components/footer') ?>
-
         <script src="/assets/js/admin_panel.js"></script>
     </body>
 
