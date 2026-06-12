@@ -3,12 +3,14 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 -- USERS
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(32) NOT NULL, -- Removed UNIQUE from here
+    username VARCHAR(32) NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     profile_picture VARCHAR(255),
     account_type VARCHAR(10) NOT NULL CHECK (account_type IN ('user', 'admin')),
     status VARCHAR(20) NOT NULL DEFAULT 'active', -- active, suspended, banned, deleted
+    penalty_reason TEXT DEFAULT NULL,              -- Added to track why they were penalized
+    suspension_expires_at TIMESTAMP DEFAULT NULL,  -- Added to track live suspension countdowns
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

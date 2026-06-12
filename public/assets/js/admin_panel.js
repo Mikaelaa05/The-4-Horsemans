@@ -2,172 +2,234 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Search Mechanics ---
     const postSearch = document.getElementById('postSearch');
-    postSearch.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
-        document.querySelectorAll('#postList .forum-card').forEach(card => {
-            const topic = card.getAttribute('data-topic').toLowerCase();
-            card.style.display = topic.includes(query) ? 'block' : 'none';
+    if(postSearch) {
+        postSearch.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('#postList .forum-admin-card').forEach(card => {
+                const topic = card.getAttribute('data-topic').toLowerCase();
+                card.style.display = topic.includes(query) ? 'flex' : 'none';
+            });
         });
-    });
+    }
 
     const accountSearch = document.getElementById('accountSearch');
-    accountSearch.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
-        document.querySelectorAll('#accountList .account-card').forEach(card => {
-            const username = card.getAttribute('data-username').toLowerCase();
-            card.style.display = username.includes(query) ? 'flex' : 'none';
+    if(accountSearch) {
+        accountSearch.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('#accountList .account-admin-card').forEach(card => {
+                const username = card.getAttribute('data-username').toLowerCase();
+                card.style.display = username.includes(query) ? 'flex' : 'none';
+            });
         });
-    });
+    }
 
-    // --- Modal Configuration Context Engine ---
+    // --- Modal Architecture Elements Engine ---
     const overlay = document.getElementById('adminModalOverlay');
     const promptText = document.getElementById('modalPromptText');
     const inputsContainer = document.getElementById('modalInputsContainer');
     const reasonGroup = document.getElementById('reasonInputGroup');
     const durationGroup = document.getElementById('durationInputGroup');
-    const btnOk = document.getElementById('modalBtnOk');
+    
+    const formScreen = document.getElementById('modalFormScreen');
+    const confirmScreen = document.getElementById('modalConfirmScreen');
+    const finalConfirmText = document.getElementById('modalFinalConfirmText');
+
+    const btnNext = document.getElementById('modalBtnNext');
     const btnCancel = document.getElementById('modalBtnCancel');
+    const btnYes = document.getElementById('modalBtnYes');
+    const btnNo = document.getElementById('modalBtnNo');
 
     const txtReason = document.getElementById('actionReason');
     const numDays = document.getElementById('suspendDays');
     const numHours = document.getElementById('suspendHours');
     const numMinutes = document.getElementById('suspendMinutes');
 
-    let activeCallback = null;
+    let currentActionContext = null;
 
-    function openModal(message, config = {}, onConfirm) {
-        promptText.textContent = message;
+    /**
+     * Standard Open Modal Routing configuration setup
+     */
+    function openAdminModal(titleMessage, config = {}, contextPayload) {
+        document.getElementById('modalHeaderTitle').textContent = titleMessage.toUpperCase();
+        promptText.textContent = config.promptMsg || "Specify parameters for execution:";
+        
+        // Dynamic fields layout configuration reset
         inputsContainer.classList.add('hidden');
         reasonGroup.classList.add('hidden');
         durationGroup.classList.add('hidden');
+        
         txtReason.value = '';
         numDays.value = 0; numHours.value = 0; numMinutes.value = 0;
+
+        currentActionContext = { config, payload: contextPayload };
 
         if (config.showReason || config.showDuration) {
             inputsContainer.classList.remove('hidden');
             if (config.showReason) reasonGroup.classList.remove('hidden');
             if (config.showDuration) durationGroup.classList.remove('hidden');
+            
+            formScreen.classList.remove('hidden');
+            confirmScreen.classList.add('hidden');
+        } else {
+            bypassToConfirmationScreen();
         }
 
-        activeCallback = onConfirm;
         overlay.classList.remove('hidden');
+    }
+
+    function bypassToConfirmationScreen() {
+        formScreen.classList.add('hidden');
+        confirmScreen.classList.remove('hidden');
+        
+        const username = currentActionContext.payload.username || "Selected Target";
+        const actionStr = currentActionContext.payload.action.toUpperCase();
+        
+        finalConfirmText.innerHTML = `You are about to execute action: <strong style="color:red;">${actionStr}</strong> on account <strong>${username}</strong>.<br>This will instantly synchronize with the core database systems.`;
     }
 
     function closeModal() {
         overlay.classList.add('hidden');
-        activeCallback = null;
+        formScreen.classList.add('hidden');
+        confirmScreen.classList.add('hidden');
+        currentActionContext = null;
     }
 
+    btnNext.addEventListener('click', () => {
+        if (!currentActionContext) return;
+        const config = currentActionContext.config;
+
+        if (config.showReason && !txtReason.value.trim()) {
+            alert("Error: Reason input field is mandatory to trace admin accountability records.");
+            txtReason.focus();
+            return;
+        }
+
+        if (config.showDuration) {
+            const d = parseInt(numDays.value) || 0;
+            const h = parseInt(numHours.value) || 0;
+            const m = parseInt(numMinutes.value) || 0;
+            if (d === 0 && h === 0 && m === 0) {
+                alert("Error: You must input a valid expiration timeframe window layout context (Days/Hours/Mins).");
+                return;
+            }
+        }
+
+        bypassToConfirmationScreen();
+    });
+
     btnCancel.addEventListener('click', closeModal);
-    btnOk.addEventListener('click', () => {
-        if (activeCallback) {
-            activeCallback({
-                reason: txtReason.value,
-                duration: {
-                    days: parseInt(numDays.value) || 0,
-                    hours: parseInt(numHours.value) || 0,
-                    minutes: parseInt(numMinutes.value) || 0
-                }
-            });
-        }
-        closeModal();
+    btnNo.addEventListener('click', closeModal);
+
+    // Final Core Dispatch Execution Processing Matrix
+    btnYes.addEventListener('click', () => {
+        if (!currentActionContext) return;
+
+        const context = currentActionContext;
+        const payload = context.payload;
+
+        const formData = new URLSearchParams();
+        formData.append('id', payload.id);
+        formData.append('action', payload.action);
+        formData.append('reason', txtReason.value.trim());
+        formData.append('days', numDays.value);
+        formData.append('hours', numHours.value);
+        formData.append('minutes', numMinutes.value);
+
+        fetch('/admin_panel/executeUserAction', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData.toString()
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Network validation processing handshake failure event.");
+            return res.json();
+        })
+        .then(data => {
+            if (data.status === 'success') {
+                closeModal();
+                window.location.reload(); 
+            } else {
+                alert("Execution rejection notification: " + (data.messages ? JSON.stringify(data.messages) : "Internal system validation warning."));
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Administrative execution failure pipeline tracking error event mapping.");
+        });
     });
 
-    // --- Event Action Delegations ---
+    // --- Account Management Delegation Listener ---
+    const accountList = document.getElementById('accountList');
+    if (accountList) {
+        accountList.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-comic-panel');
+            if (!btn) return;
 
-    // Post Management
-    document.getElementById('postList').addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-admin');
-        if (!btn) return;
-
-        const card = btn.closest('.forum-card');
-        const id = card.getAttribute('data-id');
-        const topic = card.getAttribute('data-topic');
-        const status = btn.getAttribute('data-status');
-
-        if (btn.classList.contains('btn-warn-post')) {
-            const isWarned = (status === 'warned');
-            const msg = isWarned ? `Are you sure you want to unwarn the post "${topic}"?` : `Are you sure you want to warn the post "${topic}"?`;
+            const card = btn.closest('.account-admin-card');
+            const id = card.getAttribute('data-id');
+            const username = card.getAttribute('data-username');
             
-            openModal(msg, {}, () => {
-                const nextStatus = isWarned ? 'reported' : 'warned';
-                btn.setAttribute('data-status', nextStatus);
-                btn.textContent = isWarned ? 'Warning' : 'Unwarn';
-                console.log(`DB Update: forum_posts SET status = '${nextStatus}' WHERE id = ${id}`);
-            });
-        } 
-        else if (btn.classList.contains('btn-delete-post')) {
-            openModal(`Are you sure you want to delete the post "${topic}"?`, {}, () => {
-                card.remove();
-                console.log(`DB Update: forum_posts SET status = 'deleted' WHERE id = ${id}`);
-            });
-        } 
-        else if (btn.classList.contains('btn-dismiss-post')) {
-            openModal(`Are you sure you want to dismiss reports for "${topic}"?`, {}, () => {
-                card.remove();
-                console.log(`DB Update: forum_posts SET status = 'active' WHERE id = ${id}`);
-            });
-        }
-    });
+            // Normalize status values gracefully to lowercase, fallback to 'active'
+            const status = (btn.getAttribute('data-status') || 'active').trim().toLowerCase();
 
-    // Account Management
-    document.getElementById('accountList').addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-admin');
-        if (!btn) return;
+            if (btn.classList.contains('btn-warn-user')) {
+                if (status === 'warned') {
+                    openAdminModal("Cancel Warning", { showReason: false }, { id, username, action: 'unwarn', triggeredButton: btn });
+                } else {
+                    openAdminModal("Issue Warning", { showReason: true }, { id, username, action: 'warn', triggeredButton: btn });
+                }
+            } 
+            else if (btn.classList.contains('btn-suspend-user')) {
+                if (status === 'suspended') {
+                    openAdminModal("Revoke Suspension", { showReason: false, showDuration: false }, { id, username, action: 'unsuspend', triggeredButton: btn });
+                } else {
+                    openAdminModal("Suspend Account", { showReason: true, showDuration: true }, { id, username, action: 'suspend', triggeredButton: btn });
+                }
+            } 
+            else if (btn.classList.contains('btn-ban-user')) {
+                if (status === 'banned') {
+                    openAdminModal("Revoke Permanent Ban", { showReason: false }, { id, username, action: 'unban', triggeredButton: btn });
+                } else {
+                    openAdminModal("Permanent Account Ban", { showReason: true, showDuration: false }, { id, username, action: 'ban', triggeredButton: btn });
+                }
+            } 
+            else if (btn.classList.contains('btn-delete-user')) {
+                openAdminModal("Purge User Account", { showReason: false, showDuration: false }, { id, username, action: 'delete', triggeredButton: btn });
+            }
+        });
+    }
 
-        const card = btn.closest('.account-card');
-        const id = card.getAttribute('data-id');
-        const username = card.getAttribute('data-username');
-        const status = btn.getAttribute('data-status');
+    // --- FIX: Post Management Delegation Listener Added Here ---
+    const postList = document.getElementById('postList');
+    if (postList) {
+        postList.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-comic-panel');
+            if (!btn) return;
 
-        if (btn.classList.contains('btn-warn-user')) {
-            const isWarned = (status === 'warned');
-            if (isWarned) {
-                openModal(`Are you sure you want to unwarn player ${username}?`, {}, () => {
-                    btn.setAttribute('data-status', 'active');
-                    btn.textContent = 'Warning';
-                });
-            } else {
-                openModal(`Are you sure you want to issue a warning to ${username}?`, { showReason: true }, (data) => {
-                    btn.setAttribute('data-status', 'warned');
-                    btn.textContent = 'Unwarn';
-                    console.log(`Log Action: insert into admin_actions info for user ${id}, reason: ${data.reason}`);
-                });
+            const card = btn.closest('.forum-admin-card');
+            const id = card.getAttribute('data-id');
+            const username = card.querySelector('.admin-username-tag').textContent.trim();
+            const status = (btn.getAttribute('data-status') || 'active').trim().toLowerCase();
+
+            if (btn.classList.contains('btn-warn-post')) {
+                if (status === 'warned') {
+                    openAdminModal("Cancel Warning", { showReason: false }, { id, username, action: 'unwarn', triggeredButton: btn });
+                } else {
+                    openAdminModal("Issue Warning", { showReason: true }, { id, username, action: 'warn', triggeredButton: btn });
+                }
+            } 
+            else if (btn.classList.contains('btn-delete-post')) {
+                openAdminModal("Purge User Account", { showReason: false, showDuration: false }, { id, username, action: 'delete', triggeredButton: btn });
             }
-        } 
-        else if (btn.classList.contains('btn-suspend-user')) {
-            const isSuspended = (status === 'suspended');
-            if (isSuspended) {
-                openModal(`Are you sure you want to unsuspend player ${username}?`, {}, () => {
-                    btn.setAttribute('data-status', 'active');
-                    btn.textContent = 'Suspend';
-                });
-            } else {
-                openModal(`Suspend Account Management: ${username}`, { showReason: true, showDuration: true }, (data) => {
-                    btn.setAttribute('data-status', 'suspended');
-                    btn.textContent = 'Unsuspend';
-                });
+            else if (btn.classList.contains('btn-dismiss-post')) {
+                // Handle local post dismiss if needed, or link to status sync pipeline
+                if(confirm("Dismiss report for this post?")) {
+                    card.remove();
+                }
             }
-        } 
-        else if (btn.classList.contains('btn-ban-user')) {
-            const isBanned = (status === 'banned');
-            if (isBanned) {
-                openModal(`Are you sure you want to unban player ${username}?`, {}, () => {
-                    btn.setAttribute('data-status', 'active');
-                    btn.textContent = 'Ban';
-                });
-            } else {
-                openModal(`Permanently Ban Account: ${username}?`, { showReason: true }, (data) => {
-                    btn.setAttribute('data-status', 'banned');
-                    btn.textContent = 'Unban';
-                });
-            }
-        } 
-        else if (btn.classList.contains('btn-delete-user')) {
-            openModal(`Are you sure you want to permanently delete the account belonging to ${username}?`, {}, () => {
-                card.remove();
-                console.log(`DB Update: users SET status = 'deleted' WHERE id = ${id}`);
-            });
-        }
-    });
+        });
+    }
 });

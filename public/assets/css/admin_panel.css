@@ -1,292 +1,427 @@
 body {
     background-color: #1a241f;
     font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
+/* Two-column split matching mockup layout definitions */
 .admin-container {
     display: flex;
-    max-width: 1400px;
-    margin: 40px auto;
-    padding: 0 20px;
-    gap: 40px;
-    min-height: 70vh;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    box-sizing: border-box;
 }
 
-.admin-section {
+.admin-split-side {
     flex: 1;
-    background-color: #26332c;
-    border: 4px solid #000;
-    border-radius: 16px;
-    padding: 24px;
+    padding: 40px 30px;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
-.section-title {
+/* Left panel background matching Post Management theme */
+.post-management-side {
+    background-color: #82631a;
+    border-right: 4px solid #000;
+}
+
+/* Right panel background matching Account Management theme */
+.account-management-side {
+    background-color: #26332c;
+}
+
+/* Title treatment matching Luckiest Guy font treatments */
+.admin-main-title {
     font-family: 'Luckiest Guy', cursive;
-    font-size: 2.2rem;
-    color: #f7d060;
+    font-size: 3.5rem;
+    color: #fff;
     text-align: center;
     margin-top: 0;
-    margin-bottom: 20px;
-    letter-spacing: 1px;
-    -webkit-text-stroke: 1.5px #000;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 2px #000;
+    text-shadow: 4px 4px 0px #000;
 }
 
-/* Search Fields styling */
-.search-wrapper {
+/* Skewed Search box wraps styling */
+.search-box-skew {
     position: relative;
-    margin-bottom: 20px;
+    margin: 0 auto 35px auto;
+    width: 90%;
+    max-width: 550px;
 }
 
-.search-wrapper input {
+.search-box-skew input {
     width: 100%;
-    padding: 12px 40px 12px 16px;
-    font-size: 1rem;
-    border: 3px solid #000;
-    border-radius: 30px;
+    padding: 14px 50px 14px 24px;
+    font-size: 1.1rem;
+    border: 4px solid #000;
+    border-radius: 40px;
     box-sizing: border-box;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
+    box-shadow: 4px 4px 0px #000;
 }
 
-.search-icon {
+.search-filter-icon {
     position: absolute;
-    right: 16px;
+    right: 24px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    color: #000;
     pointer-events: none;
 }
 
-/* Lists styling */
-.scrollable-list {
+/* Scroll Container lists blocks */
+.scroll-container-panel {
     flex: 1;
     overflow-y: auto;
-    max-height: 550px;
-    padding-right: 8px;
+    max-height: 680px;
+    padding: 10px 15px 10px 5px;
 }
 
-/* Scrollbar adjustment */
-.scrollable-list::-webkit-scrollbar {
-    width: 10px;
+.scroll-container-panel::-webkit-scrollbar {
+    width: 12px;
 }
-.scrollable-list::-webkit-scrollbar-track {
-    background: #1a241f;
-    border-radius: 8px;
+.scroll-container-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
 }
-.scrollable-list::-webkit-scrollbar-thumb {
+.scroll-container-panel::-webkit-scrollbar-thumb {
     background: #f7d060;
-    border: 2px solid #000;
-    border-radius: 8px;
+    border: 3px solid #000;
+    border-radius: 10px;
 }
 
-/* Forum Cards inside Admin panel */
-.forum-card {
+/* Post Card Layout components (Left Side) */
+.forum-admin-card {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+}
+
+.card-meta-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.admin-avatar-box {
+    width: 75px;
+    height: 75px;
     background-color: #fff;
-    border: 3px solid #000;
+    border: 4px solid #000;
     border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-}
-
-.forum-card-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    color: #555;
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-
-.user-badge {
-    background: #f7d060;
-    color: #000;
-    padding: 2px 8px;
-    border: 2px solid #000;
-    border-radius: 4px;
-}
-
-.post-topic {
-    font-size: 1.2rem;
-    margin: 4px 0;
-    color: #000;
-    text-transform: uppercase;
-}
-
-.post-text {
-    color: #333;
-    margin-bottom: 16px;
-    font-size: 0.95rem;
-}
-
-.admin-actions-row {
-    display: flex;
-    gap: 12px;
-}
-
-/* Account cards layout */
-.account-card {
-    background-color: #0d1310;
-    border: 3px solid #000;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.account-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.avatar-placeholder {
-    width: 45px;
-    height: 45px;
-    background: #fff;
-    border: 2px solid #000;
-    border-radius: 8px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    box-shadow: 4px 4px 0px #000;
 }
 
-.account-name {
-    color: #fff;
+.user-avatar-img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+}
+
+.admin-username-tag {
+    background-color: #fff;
+    color: #000;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border: 3px solid #000;
+    border-radius: 6px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    width: 90px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 2px 2px 0px #000;
 }
 
-.account-actions {
+.admin-card-vertical-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Bubble Content styling matching Forum styling rules */
+.card-bubble-content {
+    flex: 1;
+    background-color: #d16e6e;
+    border: 4px solid #000;
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 5px 5px 0px #000;
+    transform: rotate(-1deg);
+}
+
+.forum-admin-card:nth-child(even) .card-bubble-content {
+    transform: rotate(1deg);
+    background-color: #fff;
+}
+
+.bubble-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.bubble-post-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.6rem;
+    margin: 0;
+    color: #000;
+    letter-spacing: 0.5px;
+}
+
+.bubble-dots-menu {
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid #000;
+    padding: 0px 6px;
+    border-radius: 4px;
+}
+
+.bubble-post-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+}
+
+.bubble-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.bubble-fake-stats {
     display: flex;
     gap: 8px;
 }
 
-/* Generic Action Buttons */
-.btn-admin {
-    flex: 1;
-    padding: 8px 12px;
+.stat-reply-tag, .stat-like-tag {
+    background-color: #fff;
+    border: 2px solid #000;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Account Row Cards styling (Right Side) */
+.account-admin-card {
+    background-color: #0d1310;
+    border: 4px solid #000;
+    border-radius: 0px;
+    transform: skewX(-6deg);
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 6px 6px 0px #000;
+}
+
+.account-profile-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transform: skewX(6deg); /* Reverse skew to keep text clean */
+}
+
+.account-profile-block .admin-username-tag {
+    margin: 0;
+    font-size: 1.1rem;
+    width: auto;
+    padding: 6px 14px;
+}
+
+.account-buttons-grid {
+    display: flex;
+    gap: 10px;
+    transform: skewX(6deg); /* Reverse skew to keep buttons clean */
+}
+
+/* Unified Comic Button Architecture styling */
+.btn-comic-panel {
+    background-color: #fff;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 0px;
+    padding: 8px 14px;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    border: 3px solid #000;
-    border-radius: 6px;
+    font-size: 0.85rem;
     cursor: pointer;
+    box-shadow: 3px 3px 0px #000;
+    transition: all 0.05s ease;
+    text-transform: uppercase;
+}
+
+.btn-comic-panel:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #000;
+}
+
+.btn-comic-panel:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* Danger Button variations */
+.btn-danger-comic {
     background-color: #fff;
-    transition: transform 0.1s ease;
+}
+.account-admin-card .btn-danger-comic,
+.card-meta-sidebar .btn-danger-comic {
+    background-color: #fff;
 }
 
-.btn-admin:active {
-    transform: scale(0.95);
-}
-
-.account-actions .btn-admin {
-    padding: 6px 10px;
-    font-size: 0.8rem;
-}
-
-/* Modals Core Overlay */
+/* Modals Overlay & Layout Structure elements */
 .modal-overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-color: rgba(0,0,0,0.6);
+    background-color: rgba(0, 0, 0, 0.75);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 9999;
+    z-index: 99999;
 }
-
 .modal-overlay.hidden { display: none; }
 
-.modal-box {
-    background-color: #1e252b;
-    border: 3px solid #454d55;
-    border-radius: 12px;
-    width: 420px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+.comic-modal-box {
+    background-color: #fff;
+    border: 5px solid #000;
+    width: 460px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,1);
+    padding: 0;
 }
 
-.modal-header {
-    background-color: #181d22;
-    padding: 10px 16px;
-    color: #fff;
-    font-size: 0.9rem;
-    border-bottom: 1px solid #2d353c;
+.comic-modal-header {
+    background-color: #f7d060;
+    color: #000;
+    padding: 12px;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+    border-bottom: 5px solid #000;
+    letter-spacing: 1px;
 }
 
-.modal-body {
-    padding: 20px 24px;
-    color: #e2e8f0;
-}
-
-#modalPromptText {
-    margin-top: 0;
+.comic-modal-body {
+    padding: 24px;
+    color: #000;
     font-weight: 700;
+    font-size: 1.05rem;
 }
 
-.input-group {
-    margin-top: 14px;
+.comic-input-group {
+    margin-top: 18px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
-.input-group label {
-    font-size: 0.85rem;
-    color: #a0aec0;
-    font-weight: 700;
+.comic-input-group label {
+    font-size: 0.9rem;
+    color: #000;
 }
 
-.input-group input[type="text"] {
-    padding: 8px 12px;
-    background-color: #2d353c;
-    border: 2px solid #454d55;
-    border-radius: 6px;
-    color: #fff;
+.comic-input-group input[type="text"] {
+    padding: 10px;
+    border: 3px solid #000;
     font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
 }
 
-.duration-fields {
+.comic-duration-fields {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
+    gap: 8px;
 }
 
-.duration-fields input {
-    width: 50px;
-    padding: 6px;
-    background-color: #2d353c;
-    border: 2px solid #454d55;
-    border-radius: 4px;
-    color: #fff;
+.comic-duration-fields input {
+    width: 60px;
+    padding: 8px;
+    border: 3px solid #000;
     text-align: center;
+    font-weight: 700;
 }
 
-.modal-footer {
-    padding: 12px 16px;
-    background-color: #181d22;
+.comic-modal-footer {
+    padding: 16px;
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    border-top: 1px solid #2d353c;
+    gap: 12px;
+    border-top: 4px solid #000;
+    background-color: #f0f0f0;
 }
 
-.modal-btn {
-    padding: 6px 18px;
-    border-radius: 6px;
-    font-weight: 700;
-    cursor: pointer;
+.btn-modal-action {
+    padding: 10px 20px;
     font-family: inherit;
-    font-size: 0.85rem;
-    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px #000;
 }
 
-.btn-ok { background-color: #3b82f6; color: #fff; }
-.btn-cancel { background-color: #4b5563; color: #fff; }
-.empty-msg { color: #a0aec0; text-align: center; margin-top: 40px; font-style: italic; }
+.action-ok { background-color: #f7d060; color: #000; }
+.action-cancel { background-color: #fff; color: #000; }
+.empty-panel-msg { color: rgba(255,255,255,0.6); text-align: center; margin-top: 60px; font-weight: 700; font-style: italic; }
+
+/* Secondary Double Confirmation Layout Styles */
+.btn-double-confirm {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.3rem;
+    padding: 12px 30px;
+    border: 4px solid #000;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0px #000;
+    transition: transform 0.05s ease;
+}
+
+.double-yes {
+    background-color: #4E9F3D;
+    color: #fff;
+}
+
+.double-no {
+    background-color: #D83A3A;
+    color: #fff;
+}
+
+.btn-double-confirm:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+.text-center {
+    text-align: center;
+}

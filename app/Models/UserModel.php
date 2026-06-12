@@ -12,5 +12,5 @@ class UserModel extends Model
     protected $returnType = 'array';
 
     // Matched directly to your database column naming conventions
-    protected $allowedFields = ['username', 'email', 'password_hash', 'profile_picture', 'account_type', 'status'];
+    protected $allowedFields = ['username', 'email', 'password_hash', 'profile_picture', 'account_type', 'status', 'penalty_reason', 'suspension_expires_at'];
 }

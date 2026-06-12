@@ -38,15 +38,16 @@ class Filters extends BaseConfig
      * or [filter_name => [classname1, classname2, ...]]
      */
     public array $aliases = [
-        'csrf'          => CSRF::class,
-        'toolbar'       => DebugToolbar::class,
-        'honeypot'      => Honeypot::class,
-        'invalidchars'  => InvalidChars::class,
+        'csrf' => CSRF::class,
+        'toolbar' => DebugToolbar::class,
+        'honeypot' => Honeypot::class,
+        'invalidchars' => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
-        'cors'          => Cors::class,
-        'forcehttps'    => ForceHTTPS::class,
-        'pagecache'     => PageCache::class,
-        'performance'   => PerformanceMetrics::class,
+        'cors' => Cors::class,
+        'forcehttps' => ForceHTTPS::class,
+        'pagecache' => PageCache::class,
+        'performance' => PerformanceMetrics::class,
+        'moderation' => \App\Filters\ModerationFilter::class,
     ];
 
     /**
@@ -88,6 +89,7 @@ class Filters extends BaseConfig
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',
+            'moderation', // 🔥 Custom moderation filter to intercept blocked users and display warnings globally
         ],
         'after' => [
             // 'honeypot',
@@ -119,5 +121,21 @@ class Filters extends BaseConfig
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        'moderation' => [
+            'before' => [
+                '/*' // Run globally across every system controller path 
+            ],
+            'except' => [
+                'admin_panel',
+                'admin_panel/*', // Do NOT block the admin panel 
+                'errors/penalty_blocked',       // 🔥 FIX: Exclude the blocked layout view path itself
+                'auth/logout',
+                'logout',        // Allow them to log out 
+                'assets/*',
+                'css/*',
+                'js/*'     // Do NOT block static asset loading pipelines 
+            ]
+        ],
+    ];
 }

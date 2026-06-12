@@ -13,6 +13,17 @@
     <body>
         <?= $this->include('components/navbar') ?>
 
+        <?php if (session()->get('moderation_warning')): ?>
+            <div
+                style="background: #f7d060; border: 4px solid #000; padding: 15px; margin: 20px auto; width: 90%; max-width: 1200px; box-shadow: 4px 4px 0px #000; color: #000; font-weight: bold; font-family: 'Montserrat', sans-serif;">
+                <span style="font-family: 'Luckiest Guy'; font-size: 1.4rem; letter-spacing: 1px; color: #D83A3A;">⚠️
+                    OFFICIAL SYSTEM MODERATION WARNING:</span>
+                <p style="margin: 8px 0 0 0; font-size: 1.05rem; line-height: 1.4;">
+                    <?= esc(session()->get('moderation_warning')) ?>
+                </p>
+            </div>
+        <?php endif; ?>
+
         <div class="forums-container">
             <div class="forums-left">
                 <form action="/forums/post" method="post" class="add-post-form">

@@ -31,7 +31,10 @@ $routes->post('my-account/update-avatar', 'My_Account_Management::updateAvatar')
 $routes->post('my-account/delete-account', 'My_Account_Management::deleteAccount');
 
 $routes->get('contact_us', 'Contact_Us::index');
+
 $routes->get('admin_panel', 'Admin_Panel::index');
+$routes->post('admin_panel/executeUserAction', 'Admin_Panel::executeUserAction');
+
 $routes->get('privacy_policy', 'Privacy_Policy::index');
 
 $routes->get('login', 'Login::index');
