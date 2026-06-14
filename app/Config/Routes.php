@@ -68,3 +68,6 @@ $routes->get('logout', 'Logout::index');
 $routes->get('sign_up', 'Sign_Up::index');
 $routes->post('sign_up', 'Sign_Up::submit');
 $routes->get('forgot_pass', 'Forgot_Pass::index');
+
+$routes->get('forgot-password', 'Forgot_Pass::index');
+$routes->post('forgot-password/change', 'Forgot_Pass::changePassword');
