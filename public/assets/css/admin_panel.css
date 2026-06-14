@@ -3,13 +3,17 @@ body {
     font-family: 'Montserrat', sans-serif;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* Two-column split matching mockup layout definitions */
 .admin-container {
     display: flex;
     width: 100%;
-    min-height: calc(100vh - 120px);
+    flex: 1;            /* Keeps forcing the container to take up all remaining vertical room */
+    align-items: stretch; /* Added: Forces children sides to stretch to the exact bottom */
     box-sizing: border-box;
 }
 
@@ -18,6 +22,7 @@ body {
     padding: 40px 30px;
     display: flex;
     flex-direction: column;
+    min-height: 100%;   /* Added: Forces both columns to pull down all the way to the footer */
     box-sizing: border-box;
 }
 

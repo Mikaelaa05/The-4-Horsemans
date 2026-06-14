@@ -12,6 +12,13 @@ class Admin_Panel extends BaseController
 
     public function index()
     {
+        $session = session();
+
+        // Check if user is logged in and is an Admin account type
+        if (!$session->get('isLoggedIn') || $session->get('account_type') !== 'admin') {
+            return redirect()->to('/');
+        }
+
         $postModel = new PostModel();
         $userModel = new UserModel();
 
@@ -26,6 +33,11 @@ class Admin_Panel extends BaseController
      */
     public function executeUserAction()
     {
+        $session = session();
+        if (!$session->get('isLoggedIn') || $session->get('account_type') !== 'admin') {
+            return $this->failUnauthorized('Access denied.');
+        }
+
         $userModel = new UserModel();
 
         $userId = $this->request->getPost('id');
@@ -107,10 +119,15 @@ class Admin_Panel extends BaseController
     }
 
     /**
-     * 🔥 FIXED: Added missing endpoint to handle post administrative actions via AJAX
+     * Endpoint to handle post administrative actions via AJAX
      */
     public function executePostAction()
     {
+        $session = session();
+        if (!$session->get('isLoggedIn') || $session->get('account_type') !== 'admin') {
+            return $this->failUnauthorized('Access denied.');
+        }
+
         $postModel = new PostModel();
 
         $postId = $this->request->getPost('id');
