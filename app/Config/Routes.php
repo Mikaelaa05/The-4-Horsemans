@@ -58,6 +58,7 @@ $routes->get('contact_us', 'Contact_Us::index');
 
 $routes->get('admin_panel', 'Admin_Panel::index');
 $routes->post('admin_panel/executeUserAction', 'Admin_Panel::executeUserAction');
+$routes->post('admin_panel/executePostAction', 'Admin_Panel::executePostAction'); // 🔥 FIXED: Added missing routing bridge endpoint map
 
 $routes->get('privacy_policy', 'Privacy_Policy::index');
 

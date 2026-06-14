@@ -25,75 +25,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Modal Architecture Elements Engine ---
     const overlay = document.getElementById('adminModalOverlay');
-    const promptText = document.getElementById('modalPromptText');
-    const inputsContainer = document.getElementById('modalInputsContainer');
-    const reasonGroup = document.getElementById('reasonInputGroup');
-    
-    const formScreen = document.getElementById('modalFormScreen');
-    const confirmScreen = document.getElementById('modalConfirmScreen');
     const finalConfirmText = document.getElementById('modalFinalConfirmText');
 
-    const btnNext = document.getElementById('modalBtnNext');
-    const btnCancel = document.getElementById('modalBtnCancel');
     const btnYes = document.getElementById('modalBtnYes');
     const btnNo = document.getElementById('modalBtnNo');
-
-    const txtReason = document.getElementById('actionReason');
 
     let currentActionContext = null;
 
     function openAdminModal(titleMessage, config = {}, contextPayload) {
         document.getElementById('modalHeaderTitle').textContent = titleMessage.toUpperCase();
-        promptText.textContent = config.promptMsg || "Specify parameters for execution:";
-        
-        inputsContainer.classList.add('hidden');
-        reasonGroup.classList.add('hidden');
-        txtReason.value = '';
-
         currentActionContext = { config, payload: contextPayload };
 
-        if (config.showReason) {
-            inputsContainer.classList.remove('hidden');
-            reasonGroup.classList.remove('hidden');
-            formScreen.classList.remove('hidden');
-            confirmScreen.classList.add('hidden');
-        } else {
-            bypassToConfirmationScreen();
-        }
-
+        // Force execution bypass straight to the direct confirmation view layout panel
+        bypassToConfirmationScreen();
         overlay.classList.remove('hidden');
     }
 
     function bypassToConfirmationScreen() {
-        formScreen.classList.add('hidden');
-        confirmScreen.classList.remove('hidden');
-        
         const username = currentActionContext.payload.username || "Selected Target";
         const actionStr = currentActionContext.payload.action.toUpperCase();
         
         finalConfirmText.innerHTML = `You are about to execute action: <strong style="color:red;">${actionStr}</strong> on target <strong>${username}</strong>.<br>This will instantly synchronize with the database systems.`;
+        document.getElementById('modalConfirmScreen').classList.remove('hidden');
     }
 
     function closeModal() {
         overlay.classList.add('hidden');
-        formScreen.classList.add('hidden');
-        confirmScreen.classList.add('hidden');
+        document.getElementById('modalConfirmScreen').classList.add('hidden');
         currentActionContext = null;
     }
 
-    btnNext.addEventListener('click', () => {
-        if (!currentActionContext) return;
-        const config = currentActionContext.config;
-
-        if (config.showReason && !txtReason.value.trim()) {
-            alert("Error: Reason input field is mandatory.");
-            txtReason.focus();
-            return;
-        }
-        bypassToConfirmationScreen();
-    });
-
-    btnCancel.addEventListener('click', closeModal);
     btnNo.addEventListener('click', closeModal);
 
     btnYes.addEventListener('click', () => {
@@ -103,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const formData = new URLSearchParams();
         formData.append('id', payload.id);
         formData.append('action', payload.action);
-        formData.append('reason', txtReason.value.trim());
+        formData.append('reason', 'Administrative decision'); // Fallback system verification string log
 
         let targetEndpoint = '/admin_panel/executeUserAction';
         if (payload.isPostAction) {
@@ -182,12 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(data => {
             if (data && data.status === 'success' && data.counters) {
                 Object.keys(data.counters).forEach(postId => {
-                    // Find the respective post card wrapper by its data-id attribute matching the database index
                     const wrapper = document.querySelector(`.post-management-wrapper[data-id="${postId}"]`);
                     if (wrapper) {
                         const countSpan = wrapper.querySelector('.like-counter-val');
                         if (countSpan && parseInt(countSpan.textContent) !== data.counters[postId]) {
-                            // Synchronize UI view values smoothly without interrupting administration views
                             countSpan.textContent = data.counters[postId];
                         }
                     }
@@ -197,6 +156,5 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(err => console.error("Dynamic counter sync tracking error:", err));
     }
 
-    // Automatically check for updated metrics across user actions every 5 seconds
     setInterval(syncLiveCounters, 5000);
 });

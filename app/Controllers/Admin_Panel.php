@@ -105,4 +105,38 @@ class Admin_Panel extends BaseController
             'nextStatus' => $updateData['status'] ?? 'active'
         ]);
     }
+
+    /**
+     * 🔥 FIXED: Added missing endpoint to handle post administrative actions via AJAX
+     */
+    public function executePostAction()
+    {
+        $postModel = new PostModel();
+
+        $postId = $this->request->getPost('id');
+        $action = $this->request->getPost('action'); // dismiss, delete
+
+        $post = $postModel->find($postId);
+        if (!$post) {
+            return $this->failNotFound('Forum post record not found.');
+        }
+
+        if ($action === 'dismiss') {
+            // Revert post status back from 'reported' to 'active'
+            $postModel->update($postId, ['status' => 'active']);
+            return $this->respond([
+                'status' => 'success',
+                'message' => 'Report flags dismissed successfully.'
+            ]);
+        } elseif ($action === 'delete') {
+            // Delete post record from database entirely
+            $postModel->delete($postId);
+            return $this->respondDeleted([
+                'status' => 'success',
+                'message' => 'Post successfully removed from system.'
+            ]);
+        }
+
+        return $this->failValidationErrors('Invalid moderation post action request routing rule.');
+    }
 }

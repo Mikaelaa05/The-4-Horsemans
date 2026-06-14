@@ -119,23 +119,6 @@
             <div class="comic-modal-box">
                 <div class="comic-modal-header" id="modalHeaderTitle">MODERATION PANEL</div>
 
-                <div id="modalFormScreen" class="hidden">
-                    <div class="comic-modal-body">
-                        <p id="modalPromptText">Specify parameters for execution:</p>
-                        <div id="modalInputsContainer" class="hidden">
-                            <div class="comic-input-group hidden" id="reasonInputGroup">
-                                <label for="actionReason">📋 System Tracking Reason Log:</label>
-                                <input type="text" id="actionReason"
-                                    placeholder="State rule breach specifications details...">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="comic-modal-footer">
-                        <button class="btn-modal-action action-cancel" id="modalBtnCancel">CANCEL</button>
-                        <button class="btn-modal-action action-ok" id="modalBtnNext">NEXT STEP</button>
-                    </div>
-                </div>
-
                 <div id="modalConfirmScreen" class="hidden">
                     <div class="comic-modal-body text-center">
                         <p id="modalFinalConfirmText">Are you certain you want to commit this administrative action
