@@ -5,9 +5,8 @@
         <meta charset="UTF-8">
         <title>Forgot Password - The 4 Horsemans!</title>
         <link rel="stylesheet" href="/assets/css/main.css">
-        <link rel="stylesheet" href="/assets/css/my_account_management.css">
         <link rel="stylesheet" href="/assets/css/forgot_pass.css">
-        <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@400;700&display=swap"
+        <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
             rel="stylesheet">
     </head>
 
@@ -27,36 +26,30 @@
             </div>
         <?php endif; ?>
 
-        <main class="forgot-pass-container">
-            <div class="forgot-pass-card">
-                <h1 class="main-title">Forgot Password!</h1>
+        <div class="signup-section">
+            <div class="signup-card">
+                <form action="/forgot-password/change" method="POST" class="signup-form">
 
-                <form action="/forgot-password/change" method="POST" class="mgmt-form">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="off"
+                        placeholder="Enter username here...">
 
-                    <div class="input-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" required autocomplete="off">
-                    </div>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required autocomplete="off"
+                        placeholder="Enter email address here...">
 
-                    <div class="input-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" required autocomplete="off">
-                    </div>
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" name="new_password" required
+                        placeholder="Enter new password here...">
 
-                    <div class="input-group">
-                        <label for="new_password">New Password</label>
-                        <input type="password" id="new_password" name="new_password" required>
-                    </div>
+                    <label for="confirm_password">Confirm New Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                        placeholder="Re-enter new password here...">
 
-                    <div class="input-group">
-                        <label for="confirm_password">Confirm New Password</label>
-                        <input type="password" id="confirm_password" name="confirm_password" required>
-                    </div>
-
-                    <button type="submit" class="mgmt-btn confirm-btn">Change Password</button>
+                    <button type="submit" class="signup-btn">Change Password</button>
                 </form>
             </div>
-        </main>
+        </div>
 
         <?= $this->include('components/footer') ?>
 

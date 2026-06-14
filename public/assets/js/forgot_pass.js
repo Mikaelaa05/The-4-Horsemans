@@ -7,9 +7,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const alertBanner = document.querySelector('.flash-alert');
     if (alertBanner) {
         setTimeout(function () {
-            // Smoothly animate opacity and layout slide transitions away
+            // Smoothly animate opacity and slide upwards back into concealment
             alertBanner.style.opacity = "0";
-            alertBanner.style.transform = "translateY(-20px)";
+            alertBanner.style.transform = "translateY(-100%)";
             
             // Wipe elements entirely from page context flow once rendering calculations finalize
             setTimeout(function () {
