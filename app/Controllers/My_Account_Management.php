@@ -12,15 +12,37 @@ class My_Account_Management extends BaseController
     public function __construct()
     {
         $this->session = session();
-        // Fallback user_id used for local sandbox development testing
-        $this->userId = $this->session->get('user_id') ?? 1;
+    }
+
+    /**
+     * Route Gate: Enforces authentication and reroutes guests to the Home page
+     */
+    private function enforceAuthentication()
+    {
+        // Check if the user's logged-in session context flag is active
+        if (!$this->session->get('isLoggedIn')) {
+            // Cut execution and reroute unauthenticated visitors to the Home page immediately
+            response()->redirect(base_url('/'))->send();
+            exit();
+        }
+
+        // Safely extract the verified session user ID
+        $this->userId = $this->session->get('user_id');
     }
 
     public function index()
     {
+        // Intercept unauthenticated visitors
+        $this->enforceAuthentication();
+
         // Re-query the database so the management panel always reflects real-time accuracy
         $userModel = new UserModel();
         $user = $userModel->find($this->userId);
+
+        if (!$user) {
+            $this->session->destroy();
+            return redirect()->to('/')->with('error', 'User account record no longer exists.');
+        }
 
         $userData = [
             'username' => $user['username'] ?? $this->session->get('username') ?? 'user1',
@@ -34,6 +56,7 @@ class My_Account_Management extends BaseController
     // 1. UPDATE USERNAME
     public function updateUsername()
     {
+        $this->enforceAuthentication();
         $newUsername = $this->request->getPost('username');
 
         if (!empty($newUsername)) {
@@ -51,6 +74,7 @@ class My_Account_Management extends BaseController
     // 2. UPDATE EMAIL
     public function updateEmail()
     {
+        $this->enforceAuthentication();
         $newEmail = $this->request->getPost('email');
 
         if (!empty($newEmail) && filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
@@ -67,6 +91,7 @@ class My_Account_Management extends BaseController
     // 3. UPDATE PASSWORD
     public function updatePassword()
     {
+        $this->enforceAuthentication();
         $currentPassword = $this->request->getPost('current_password');
         $newPassword = $this->request->getPost('new_password');
 
@@ -92,6 +117,7 @@ class My_Account_Management extends BaseController
     // 4. UPDATE AVATAR SELECTION
     public function updateAvatar()
     {
+        $this->enforceAuthentication();
         $selectedAvatar = $this->request->getPost('selected_avatar');
 
         $allowedAvatars = [
@@ -119,6 +145,7 @@ class My_Account_Management extends BaseController
     // 5. DELETE ACCOUNT
     public function deleteAccount()
     {
+        $this->enforceAuthentication();
         $userModel = new UserModel();
 
         /* REDDIT-STYLE DELETION (Soft Scrub):
@@ -130,7 +157,7 @@ class My_Account_Management extends BaseController
             // Appending time and ID prevents any accidental email clash while freeing their old email address
             'email' => 'deleted_' . time() . '_' . $this->userId . '@deleted.com',
             'password_hash' => 'DELETED_' . bin2hex(random_bytes(16)),
-            'profile_picture' => '/assets/img/blank-avatar.png', // UPDATED: Points directly to your new asset file
+            'profile_picture' => '/assets/img/blank-avatar.png',
             'status' => 'deleted'
         ]);
 
