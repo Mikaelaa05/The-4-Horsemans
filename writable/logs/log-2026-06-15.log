@@ -6,3 +6,47 @@ DEBUG - 2026-06-15 07:43:06 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-06-15 07:44:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-06-15 07:45:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-06-15 07:45:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 11:33:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-15 11:33:17 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
+[Method: GET, Route: assets/img/Chicken%20Sounds,%20Sound%20of%20Chickens%20On%20The%20Farm%20%20HD%20Video%20%20HQ%20Audio%20by%20Robert%27s%20AV%20Productions.mp3]
+in SYSTEMPATH/Router/Router.php on line 768.
+ 1 SYSTEMPATH/Router/Router.php(219): CodeIgniter\Router\Router->checkDisallowedChars('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 2 SYSTEMPATH/CodeIgniter.php(829): CodeIgniter\Router\Router->handle('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 3 SYSTEMPATH/CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 11:33:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-15 11:34:01 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
+[Method: GET, Route: assets/img/Chicken%20Sounds,%20Sound%20of%20Chickens%20On%20The%20Farm%20%20HD%20Video%20%20HQ%20Audio%20by%20Robert%27s%20AV%20Productions.mp3]
+in SYSTEMPATH/Router/Router.php on line 768.
+ 1 SYSTEMPATH/Router/Router.php(219): CodeIgniter\Router\Router->checkDisallowedChars('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 2 SYSTEMPATH/CodeIgniter.php(829): CodeIgniter\Router\Router->handle('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 3 SYSTEMPATH/CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 11:48:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-15 11:48:27 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
+[Method: GET, Route: assets/img/Chicken%20Sounds,%20Sound%20of%20Chickens%20On%20The%20Farm%20%20HD%20Video%20%20HQ%20Audio%20by%20Robert%27s%20AV%20Productions.mp3]
+in SYSTEMPATH/Router/Router.php on line 768.
+ 1 SYSTEMPATH/Router/Router.php(219): CodeIgniter\Router\Router->checkDisallowedChars('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 2 SYSTEMPATH/CodeIgniter.php(829): CodeIgniter\Router\Router->handle('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 3 SYSTEMPATH/CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 12:09:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-15 12:09:59 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
+[Method: GET, Route: assets/img/Chicken%20Sounds,%20Sound%20of%20Chickens%20On%20The%20Farm%20%20HD%20Video%20%20HQ%20Audio%20by%20Robert%27s%20AV%20Productions.mp3]
+in SYSTEMPATH/Router/Router.php on line 768.
+ 1 SYSTEMPATH/Router/Router.php(219): CodeIgniter\Router\Router->checkDisallowedChars('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 2 SYSTEMPATH/CodeIgniter.php(829): CodeIgniter\Router\Router->handle('assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert\'s AV Productions.mp3')
+ 3 SYSTEMPATH/CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
