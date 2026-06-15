@@ -42,7 +42,8 @@
                             </p>
                         </div>
                         <div class="block-asset-frame">
-                            <img src="/assets/img/Megg EggSheld Color No BG.png" alt="Megg" class="block-img">
+                            <img src="/assets/img/portraits/Megg EggSheld Color No BG - CROPPED.png" alt="Megg"
+                                class="block-img">
                         </div>
                     </div>
                 </div>
