@@ -6,8 +6,10 @@ $accountType = $session->get('account_type');
 ?>
 <nav class="navbar">
     <div class="navbar-left">
-        <img src="/assets/img/eggsheld_logo.png" alt="Team Logo" class="navbar-logo">
-        <span class="navbar-title">EggSheld</span>
+        <a href="/" class="navbar-brand-link">
+            <img src="/assets/img/eggsheld_logo.png" alt="Team Logo" class="navbar-logo">
+            <span class="navbar-title">EggSheld</span>
+        </a>
     </div>
     <div class="navbar-links">
         <a href="/" class="navbar-link<?= $currentPath === '' ? ' active' : '' ?>">Home</a>
