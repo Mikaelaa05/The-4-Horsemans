@@ -16,7 +16,7 @@
 
         <audio id="farm-ambient-player" loop>
             <source
-                src="/assets/img/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
+                src="/assets/audio/Chicken Sounds, Sound of Chickens On The Farm  HD Video  HQ Audio by Robert's AV Productions.mp3"
                 type="audio/mpeg">
         </audio>
 
