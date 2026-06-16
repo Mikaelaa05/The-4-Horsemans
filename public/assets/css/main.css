@@ -385,13 +385,13 @@ body.fade-in {
 }
 
 /* ==========================================================================
-   UPDATED FIGMA INLINE FOOTER STYLES
+   UPDATED FIGMA INLINE FOOTER STYLES (CLEAN & CENTERED RESETS)
    ========================================================================== */
 .footer {
     background: rgba(34, 34, 34, 0.85);
     color: #fff;
     padding: 0.8rem 2rem;
-    margin-top: 4rem;
+    margin-top: 0; /* 🔥 FIXED: Removed the 4rem margin gap entirely */
     flex-shrink: 0;
     font-family: 'Montserrat', Arial, sans-serif;
     display: flex;
@@ -404,10 +404,10 @@ body.fade-in {
 .footer-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center; /* 🔥 FIXED: Changed from space-between to center */
     width: 100%;
     max-width: 1400px;
-    gap: 1rem;
+    gap: 1.5rem; /* 🔥 FIXED: Ensures completely unified, even spacing between all items */
     flex-wrap: nowrap;
 }
 
@@ -474,7 +474,11 @@ body.fade-in {
 .social-icon.instagram:hover { color: #c13584; }
 .social-icon.gmail:hover { color: #ea4335; }
 .social-icon i { font-size: 1.2rem; }
-.team-logo-right { margin-left: auto; }
+
+/* 🔥 FIXED: Removed margin-left: auto so the right-hand team logo aligns evenly */
+.team-logo-right { 
+    margin-left: 0; 
+}
 
 /* ==========================================================================
    RESPONSIVE MEDIA BREAKPOINTS
