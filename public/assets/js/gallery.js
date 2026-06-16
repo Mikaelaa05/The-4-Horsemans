@@ -15,6 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const carousel = document.getElementById('character-carousel');
     const detailsContainer = document.getElementById('character-details');
 
+    // Drag-to-Scroll State Variables
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    let dragDetected = false; // Flag to differentiate between clicking and dragging
+
     function syncGalleryView() {
         const categoryName = categories[currentCatIndex];
         if (catLabel) catLabel.textContent = categoryName;
@@ -34,12 +40,16 @@ document.addEventListener('DOMContentLoaded', function () {
             card.setAttribute('data-idx', index);
             
             card.innerHTML = `
-                <img src="${item.img}" alt="${item.name}"><br>
+                <img src="${item.img}" alt="${item.name}" draggable="false"><br>
                 <div class="card-title-text">${item.name}</div>
             `;
 
-            // Make individual thumb cards independently clickable
-            card.addEventListener('click', () => {
+            // Make individual thumb cards independently clickable (only if they didn't drag)
+            card.addEventListener('click', (e) => {
+                if (dragDetected) {
+                    e.preventDefault();
+                    return;
+                }
                 currentItemIndex = index;
                 syncGalleryView();
             });
@@ -96,6 +106,40 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    // --- Drag-to-Scroll Mechanism Logic Setup ---
+
+    carousel.addEventListener('mousedown', (e) => {
+        isDown = true;
+        dragDetected = false;
+        carousel.classList.add('active-dragging');
+        startX = e.pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+        isDown = false;
+        carousel.classList.remove('active-dragging');
+    });
+
+    carousel.addEventListener('mouseup', () => {
+        isDown = false;
+        carousel.classList.remove('active-dragging');
+    });
+
+    carousel.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.5; // Multiply by 1.5 to tweak drag sensitivity
+        
+        // If the movement is greater than 5 pixels, flag it as a drag
+        if (Math.abs(walk) > 5) {
+            dragDetected = true;
+        }
+        
+        carousel.scrollLeft = scrollLeft - walk;
+    });
 
     // --- Arrow Button Click Event Listeners ---
 
