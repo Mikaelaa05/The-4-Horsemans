@@ -13,6 +13,8 @@ html, body {
     overflow-x: hidden; /* Hard boundary fallback to hide unexpected horizontal scrolling */
 }
 
+/* Add this snippet anywhere inside your main.css file (e.g., right under your 'body' rule) */
+
 body {
     margin: 0;
     font-family: 'Montserrat', Arial, sans-serif;
@@ -21,8 +23,17 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    width: 100%; /* Keeps layout pinned cleanly to the viewport boundary width */
+    width: 100%;
     color: #222;
+    
+    /* 🔥 Setup state boundary for smooth rendering */
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* 🔥 When style sheet configuration binds, fade elements forward smoothly */
+body.fade-in {
+    opacity: 1;
 }
 
 .navbar {

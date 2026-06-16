@@ -4,6 +4,22 @@ $session = session();
 $isLoggedIn = $session->get('isLoggedIn');
 $accountType = $session->get('account_type');
 ?>
+
+<script>
+    (function () {
+        // Run immediately when the navbar loads to guarantee layout transitions fire cleanly
+        function triggerFade() {
+            document.body.classList.add('fade-in');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', triggerFade);
+        } else {
+            triggerFade();
+        }
+    })();
+</script>
+
 <nav class="navbar">
     <div class="navbar-left">
         <a href="/" class="navbar-brand-link">
