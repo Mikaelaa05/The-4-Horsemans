@@ -50,7 +50,8 @@ body.fade-in {
     z-index: 99999; /* Higher stack visibility depth than headers or widgets */
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease-in-out;
+    /* 🥚 Shortened transition delay slightly so refreshes snap the dark overlay into view immediately */
+    transition: opacity 0.15s ease-in-out;
 }
 
 /* Active helper state triggered via script logic */

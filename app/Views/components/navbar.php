@@ -35,7 +35,7 @@ $accountType = $session->get('account_type');
             loadingText.textContent = frames[currentFrame].text;
             screen.classList.add('active');
 
-            // Cycle frames every 180ms to match rapid flipping frames
+            // Cycle frames every 450ms
             loopInterval = setInterval(() => {
                 currentFrame = (currentFrame + 1) % frames.length;
                 characterImg.src = "/assets/img/loading_screen/" + frames[currentFrame].img;
@@ -73,9 +73,32 @@ $accountType = $session->get('account_type');
             }
         });
 
-        document.addEventListener('submit', function () {
+        // 🔥 FIX: Intercept forms carefully, excluding those requiring verification
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+
+            // If the form has a "no-auto-load" data attribute or class, skip it!
+            if (form.hasAttribute('data-no-auto-load') || form.classList.contains('no-auto-load')) {
+                return;
+            }
+
+            // Optional check: If code validation has already cancelled the submission event, stop
+            if (e.defaultPrevented) {
+                return;
+            }
+
             startLoadingSequence();
         });
+
+        // Capture Page Refreshes (Ctrl + R, Ctrl + F5, or manual browser reloads)
+        window.addEventListener('beforeunload', function () {
+            startLoadingSequence();
+        });
+
+        // Expose a global hook so complex forms can trigger the loading sequence manually
+        window.EggSheld = window.EggSheld || {};
+        window.EggSheld.startLoading = startLoadingSequence;
+        window.EggSheld.endLoading = endLoadingSequence;
     })();
 </script>
 

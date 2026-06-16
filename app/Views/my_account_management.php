@@ -34,7 +34,7 @@
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Username</h2>
                         <form action="/my-account/update-username" method="POST" class="mgmt-form confirm-required-form"
-                            data-message="Are you sure you want to change your username?">
+                            data-message="Are you sure you want to change your username?" data-no-auto-load>
                             <div class="input-group">
                                 <label for="username">New Username</label>
                                 <input type="text" id="username" name="username" value="<?= esc($username) ?>" required
@@ -47,7 +47,7 @@
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Email Address</h2>
                         <form action="/my-account/update-email" method="POST" class="mgmt-form confirm-required-form"
-                            data-message="Are you sure you want to change your email address?">
+                            data-message="Are you sure you want to change your email address?" data-no-auto-load>
                             <div class="input-group">
                                 <label for="email">New Email Address</label>
                                 <input type="email" id="email" name="email" value="<?= esc($email) ?>" required
@@ -60,7 +60,7 @@
                     <div class="mgmt-card">
                         <h2 class="card-heading">Change Password</h2>
                         <form action="/my-account/update-password" method="POST" class="mgmt-form confirm-required-form"
-                            data-message="Are you sure you want to update your password?">
+                            data-message="Are you sure you want to update your password?" data-no-auto-load>
                             <div class="input-group">
                                 <label for="current_password">Current Password</label>
                                 <input type="password" id="current_password" name="current_password" required>
@@ -79,7 +79,7 @@
                         <h2 class="card-heading">Change Profile Picture</h2>
 
                         <form id="avatar-settings-form" action="/my-account/update-avatar" method="POST"
-                            class="mgmt-form width-100">
+                            class="mgmt-form width-100" data-no-auto-load>
                             <input type="hidden" id="selected-avatar-path" name="selected_avatar"
                                 value="<?= esc($avatar) ?>">
 
@@ -161,7 +161,8 @@
                     This action cannot be undone. Your profile credentials will be permanently erased.
                     Your posts and replies will remain on the boards but will be anonymized under "deleted-user".
                 </p>
-                <form action="/my-account/delete-account" method="POST" class="modal-action-row">
+                <form action="/my-account/delete-account" method="POST" class="modal-action-row" data-no-auto-load
+                    id="deletion-form">
                     <button type="button" id="close-modal-btn" class="modal-btn cancel-btn">Cancel</button>
                     <button type="submit" class="modal-btn confirm-destruction-btn">Yes, Delete My Account</button>
                 </form>
