@@ -37,6 +37,7 @@ $routes->post('forums/post', 'Forums::post');
 $routes->post('forums/reply', 'Forums::reply');
 $routes->get('forums/like/(:num)', 'Forums::like/$1');
 $routes->post('/forums/report/(:num)', 'Forums::report/$1'); // 🔥 INTEGRATED REPORT ENVELOPE ROUTE ROUTING PATH
+$routes->post('forums/delete/(:num)', 'Forums::delete/$1');
 
 // This fixes your current 404 by explicitly mapping the URL in your screenshot:
 $routes->get('my_account_management', 'My_Account_Management::index');

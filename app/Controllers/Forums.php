@@ -166,4 +166,48 @@ class Forums extends BaseController
             'message' => 'Post safely reported to administration panel.'
         ]);
     }
+
+    /**
+     * 🔥 INTEGRATED ACTION METHOD TO ALLOW OWNERS TO DELETE CONTENT
+     */
+    public function delete($postId)
+    {
+        $session = session();
+        if (!$session->get('isLoggedIn')) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                'message' => 'Authentication required. Please log in to delete content.'
+            ]);
+        }
+
+        $db = \Config\Database::connect();
+        $userId = $session->get('user_id');
+
+        // Confirm the targeted post item exists and belongs to the current user
+        $post = $db->table('forum_posts')->where('id', $postId)->get()->getRow();
+        if (!$post) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                'message' => 'The target post item could not be found.'
+            ]);
+        }
+
+        if ($post->user_id != $userId) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                'message' => 'Unauthorized action. You can only delete your own posts.'
+            ]);
+        }
+
+        // Permanently clear out associated likes first to prevent database constraints
+        $db->table('forum_likes')->where('post_id', $postId)->delete();
+
+        // Delete the post item row data
+        $db->table('forum_posts')->where('id', $postId)->delete();
+
+        return $this->response->setJSON([
+            'status' => 'success',
+            'message' => 'Content successfully deleted.'
+        ]);
+    }
 }

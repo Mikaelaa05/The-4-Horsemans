@@ -61,7 +61,12 @@
                                         <div class="post-topic"><?= esc($post->topic) ?></div>
                                         <button class="post-menu-btn" onclick="showMenu(this)">&#8942;</button>
                                         <div class="post-menu">
-                                            <a href="#" class="report-btn" onclick="reportPost(<?= $post->id ?>)">Report</a>
+                                            <?php if ($post->user_id == $currentUserId): ?>
+                                                <a href="#" class="delete-btn" onclick="deletePost(<?= $post->id ?>)">Delete</a>
+                                                <a href="#" class="report-btn" onclick="reportPost(<?= $post->id ?>)">Report</a>
+                                            <?php else: ?>
+                                                <a href="#" class="report-btn" onclick="reportPost(<?= $post->id ?>)">Report</a>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="post-message"><?= nl2br(esc($post->message)) ?></div>
@@ -109,6 +114,19 @@
                     <button type="button" id="modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
                     <button type="button" id="modal-confirm-btn"
                         class="modal-btn confirm-btn confirm-destruction-btn themed-report">Yes, Report</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="custom-delete-modal" class="modal-overlay hidden">
+            <div class="modal-window-box themed-modal delete-border">
+                <h3 class="modal-title delete-title-color">DELETE FORUM POST?</h3>
+                <p class="modal-warning-body">Are you sure you want to permanently delete this content? This action is
+                    absolute and cannot be undone.</p>
+                <div class="modal-action-row">
+                    <button type="button" id="delete-modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+                    <button type="button" id="delete-modal-confirm-btn"
+                        class="modal-btn confirm-destruction-btn themed-delete">Yes, Delete</button>
                 </div>
             </div>
         </div>

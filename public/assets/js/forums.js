@@ -15,14 +15,17 @@ function showMenu(btn) {
  */
 function reportPost(postId) {
     event.preventDefault();
-    
-    // We no longer use standard JS confirm dialogue.
-    // if (!confirm("Are you sure you want to report this forum post to administration?")) {
-    //     return;
-    // }
-
     // Display the custom themed destructive reporting modal layout window
     EggSheld.showReportConfirmation(postId);
+}
+
+/**
+ * 🔥 TRIGGER THE CUSTOM DELETION MODAL ENGINE
+ */
+function deletePost(postId) {
+    event.preventDefault();
+    // Display the custom themed destructive deletion modal layout window
+    EggSheld.showDeleteConfirmation(postId);
 }
 
 // Hide menus when clicking outside
@@ -74,7 +77,7 @@ function toggleLike(postId, buttonElement) {
 }
 
 // ==========================================================================
-// 🔥 NEW: INTEGRATED CUSTOM THEMED REPORTING UI ENGINE
+// THEMED REPORTING UI ENGINE
 // ==========================================================================
 // Encapsulate modal logic within the Global EggSheld namespace built in main orchestrator
 var EggSheld = EggSheld || {};
@@ -128,9 +131,6 @@ var EggSheld = EggSheld || {};
             closeReportModal(); // Shut the confirmation gate view on the data packet trace return
 
             if (data.status === 'success') {
-                // INTEGRATION MECHANISM: 
-                // We leverage the standard Global flash alert built in component footer
-                // So report logic doesn't require extra UI components for success loops
                 window.location.reload(); // Quick refresh to clear reported post state
             } else {
                 alert('Execution Failed: ' + data.message);
@@ -139,8 +139,73 @@ var EggSheld = EggSheld || {};
         .catch(error => {
             closeReportModal();
             console.error('Error handling administrative reporting pipeline network trace:', error);
-            alert('An server authentication error trace occurred while submitting the operation.');
+            alert('A server authentication error trace occurred while submitting the operation.');
         });
     });
 
+})();
+
+// ==========================================================================
+// INTEGRATED CUSTOM THEMED DELETION UI ENGINE
+// ==========================================================================
+(function () {
+    const deleteModal = document.getElementById('custom-delete-modal');
+    const modalConfirmBtn = document.getElementById('delete-modal-confirm-btn');
+    const modalCancelBtn = document.getElementById('delete-modal-cancel-btn');
+    
+    let pendingDeletePostId = null; 
+
+    // Global hook so deletePost function can activate the window box view structure
+    EggSheld.showDeleteConfirmation = function (postId) {
+        pendingDeletePostId = postId;
+        deleteModal.classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        deleteModal.classList.add('hidden');
+        pendingDeletePostId = null;
+    }
+
+    // Modal Closure Cancellations
+    modalCancelBtn.addEventListener('click', closeDeleteModal);
+
+    // Background Shroud Touches Closure Hook
+    deleteModal.addEventListener('click', function (e) {
+        if (e.target === deleteModal) {
+            closeDeleteModal();
+        }
+    });
+
+    // Modal Confirmation Execution Logic
+    modalConfirmBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        
+        if (!pendingDeletePostId) return;
+
+        // Auto-collapse options menu dropdown layout before processing
+        document.querySelectorAll('.post-menu').forEach(menu => menu.style.display = 'none');
+        
+        // Asynchronous backend transmission execution pipeline
+        fetch(`/forums/delete/${pendingDeletePostId}`, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            closeDeleteModal(); 
+
+            if (data.status === 'success') {
+                window.location.reload(); // Quick refresh to reflect post removal instantly
+            } else {
+                alert('Execution Failed: ' + data.message);
+            }
+        })
+        .catch(error => {
+            closeDeleteModal();
+            console.error('Error handling administrative deletion pipeline network trace:', error);
+            alert('A server validation error trace occurred while submitting the operation.');
+        });
+    });
 })();
