@@ -3,78 +3,83 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>The 4 Horsemans!</title>
+        <title>About Us - The 4 Horsemans</title>
         <link rel="stylesheet" href="/assets/css/main.css">
         <link rel="stylesheet" href="/assets/css/eggsheld.css">
+        <link rel="stylesheet" href="/assets/css/about_us.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"
             rel="stylesheet">
     </head>
 
     <body>
-
         <?= $this->include('components/navbar') ?>
 
-        <div class="eggsheld-section">
+        <div class="home-main-wrapper">
 
-            <h2 class="eggsheld-what-title">What is EggSheld?</h2>
-            <div class="eggsheld-desc">
-                <div class="desc-text cartoony-box">
-                    EggSheld is a fun and exciting game where you join a cast of quirky egg characters on a wild
-                    adventure!
-                </div>
-                <img src="/assets/img/eggsheld_logo.png" alt="EggSheld Logo" class="eggsheld-logo">
-            </div>
-
-            <h2 class="eggsheld-story-title">Storyline</h2>
-            <div class="storyline-section">
-                <img src="/assets/img/Megg EggSheld Color No BG.png" alt="Megg" class="megg-img">
-                <div class="storyline-text cartoony-box">
-                    The story begins with Megg and friends as they defend their world from the mischievous Fowl Troops
-                    and
-                    mysterious Shellwalkers. Will they crack under pressure or save the day?
-                </div>
-            </div>
-
-            <h2 class="eggsheld-gallery-title">Gallery</h2>
-
-            <div class="gallery-section">
-                <div class="gallery-categories">
-                    <div class="category-carousel">
-                        <button class="arrow" id="category-left">&lt;</button>
-                        <div class="category-list" id="category-list"></div>
-                        <button class="arrow" id="category-right">&gt;</button>
+            <section class="eggsheld-block green-theme">
+                <div class="block-container center-content">
+                    <h2 class="block-heading text-yellow">Who Are We?</h2>
+                    <div class="block-row">
+                        <div class="figma-dark-card">
+                            <p> We are <strong>The 4 Horsemans</strong>, a dedicated group of developers, creators, and
+                                artists passionate about turning quirky, creative ideas into highly engaging gaming
+                                experiences. Driven by our love for strategy and fun, we poured our hearts into building
+                                the vibrant world of EggSheld.</p>
+                        </div>
+                        <div class="block-asset-frame">
+                            <img src="/assets/img/portraits/Shelldon EggSheld Color No BG - CROPPED.png"
+                                class="block-img" alt="Shelldon Mascot">
+                        </div>
                     </div>
                 </div>
+                <div class="section-bottom-decoration grass-decor"></div>
+            </section>
 
-                <div class="character-carousel-wrapper">
-                    <button class="arrow" id="char-left">&lt;</button>
-                    <div class="gallery-carousel" id="character-carousel"></div>
-                    <button class="arrow" id="char-right">&gt;</button>
+            <section class="eggsheld-block sand-theme">
+                <div class="block-container center-content">
+                    <h2 class="block-heading text-brown">The Dev Team</h2>
+                    <div class="video-container-frame">
+                        <img src="/assets/img/about_us/team_photo.jpg" alt="The 4 Horsemans Team Photo"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
                 </div>
+            </section>
 
-                <div class="character-details" id="character-details"></div>
+            <section class="eggsheld-block green-theme">
+                <div class="block-container center-content">
+                    <h2 class="block-heading text-yellow">Meet The Team</h2>
 
-            </div>
+                    <div class="cards-slider-row">
+                        <div class="slider-viewports" id="team-gallery">
+                        </div>
+                    </div>
 
-            <h1 class="eggsheld-title">Promotional Video</h1>
-            <div class="eggsheld-video">
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/xzTIWQVpsNM" frameborder="0" allowfullscreen></iframe>
+                    <div class="character-details-split" id="team-desc-box">
+                    </div>
                 </div>
-            </div>
+                <div class="section-bottom-decoration grass-decor"></div>
+            </section>
 
-            <h2 class="eggsheld-download-title">Download the game!</h2>
-            <a href="/assets/downloads/eggsheld.zip" class="download-btn">Download here!</a>
+            <section class="eggsheld-block sand-theme">
+                <div class="block-container center-content">
+                    <h2 class="block-heading text-brown">See Us In Action</h2>
+                    <div class="video-container-frame">
+                        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE" title="EggSheld Team Promo Video"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
 
         </div>
 
         <?= $this->include('components/footer') ?>
 
         <script>
-            window.galleryData = <?= $galleryJson ?>;
+            window.teamData = <?= $teamJson ?>;
         </script>
-        <script src="/assets/js/eggsheld_gallery.js"></script>
-
+        <script src="/assets/js/about_us.js"></script>
     </body>
 
 </html>

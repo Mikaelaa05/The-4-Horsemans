@@ -1,90 +1,41 @@
-.about-section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem 1rem 4rem 1rem;
-    background: transparent;
-    border-radius: 16px;
-    box-shadow: none;
-    text-align: center;
-}
-.about-title {
-    font-family: 'Luckiest Guy', cursive;
-    color: #222;
-    text-shadow: 2px 2px 0 #ffe066, 4px 4px 0 #222;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    font-size: 2.5rem;
-}
-.team-gallery {
+/* Custom over-rides specifically isolated to the About Us module view states */
+
+.slider-viewports {
     display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-bottom: 2.5rem;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    width: 100%;
+    padding: 1rem 0;
+    justify-content: center; /* Center-align cards when items fit on wide screens */
 }
-.team-card {
-    background: #fff;
-    border: 2.5px solid #222;
-    border-radius: 18px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-    padding: 18px 24px;
-    width: 150px;
-    cursor: pointer;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0.85;
+
+@media (max-width: 850px) {
+    .slider-viewports {
+        justify-content: flex-start;
+    }
 }
-.team-card.selected, .team-card:hover {
-    border-color: #ffe066;
-    box-shadow: 0 4px 16px #ffe06644;
-    transform: scale(1.12);
-    opacity: 1;
-    z-index: 2;
-}
-.team-card img {
+
+/* Adjust card component layout profiles within Team slider frameworks */
+.carousel-card img {
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    border: 2px solid #ffe066;
-    margin-bottom: 1rem;
+    border: 2px solid #ebd174;
+    background: #1c1d24;
     -o-object-fit: cover;
        object-fit: cover;
-    background: #eee;
+    margin-bottom: 0.75rem;
 }
-.team-name {
-    font-family: 'Luckiest Guy', cursive;
-    font-size: 1.3rem;
-    color: #222;
-    margin-bottom: 0.2rem;
+
+.carousel-card.center img {
+    border-color: #ffffff;
+    transform: scale(1.05);
 }
-.team-role {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1rem;
-    color: #7b5c2b;
-}
-.team-desc-box {
-    margin: 0 auto;
-    max-width: 600px;
-    background: #111;
-    color: #ffe066;
-    border: 3px solid #ffe066;
-    border-radius: 16px;
-    padding: 1.5rem 2rem;
-    box-shadow: 0 0 0 4px #fff, 0 0 0 8px #000;
-}
-.team-desc-title {
-    font-family: 'Luckiest Guy', cursive;
-    font-size: 1.5rem;
-    color: #ffe066;
-    margin-bottom: 0.5rem;
-}
-.team-desc-text {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.1rem;
-    color: #fff;
-}
-@media (max-width: 900px) {
-    .team-gallery { flex-direction: column; gap: 1.5rem; }
-    .team-card { width: 90vw; }
+
+/* Maintain crisp scaling limits inside detail layout panels */
+.character-main-img-side img {
+    border-radius: 12px;
+    -o-object-fit: contain;
+       object-fit: contain;
 }
