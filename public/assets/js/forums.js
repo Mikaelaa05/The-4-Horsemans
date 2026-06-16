@@ -16,32 +16,13 @@ function showMenu(btn) {
 function reportPost(postId) {
     event.preventDefault();
     
-    if (!confirm("Are you sure you want to report this forum post to administration?")) {
-        return;
-    }
+    // We no longer use standard JS confirm dialogue.
+    // if (!confirm("Are you sure you want to report this forum post to administration?")) {
+    //     return;
+    // }
 
-    // Direct asynchronous backend transmission execution
-    fetch(`/forums/report/${postId}`, {
-        method: 'POST',
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status === 'success') {
-            alert('Success! This post has been transferred over to Post Management review.');
-            
-            // Clean up: Auto-collapse the popup context utility option menu layout
-            document.querySelectorAll('.post-menu').forEach(menu => menu.style.display = 'none');
-        } else {
-            alert('Execution Failed: ' + data.message);
-        }
-    })
-    .catch(error => {
-        console.error('Error handling administrative reporting pipeline network trace:', error);
-        alert('An server authentication error trace occurred while submitting the operation.');
-    });
+    // Display the custom themed destructive reporting modal layout window
+    EggSheld.showReportConfirmation(postId);
 }
 
 // Hide menus when clicking outside
@@ -91,3 +72,75 @@ function toggleLike(postId, buttonElement) {
     })
     .catch(error => console.error('Error tracking interaction data query:', error));
 }
+
+// ==========================================================================
+// 🔥 NEW: INTEGRATED CUSTOM THEMED REPORTING UI ENGINE
+// ==========================================================================
+// Encapsulate modal logic within the Global EggSheld namespace built in main orchestrator
+var EggSheld = EggSheld || {};
+
+(function () {
+    const reportModal = document.getElementById('custom-report-modal');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+    
+    let pendingReportPostId = null; // Tracks which post item requested authorization
+
+    // Global hook so reportPost function can activate the window box view structure
+    EggSheld.showReportConfirmation = function (postId) {
+        pendingReportPostId = postId;
+        reportModal.classList.remove('hidden');
+    }
+
+    function closeReportModal() {
+        reportModal.classList.add('hidden');
+        pendingReportPostId = null;
+    }
+
+    // Modal Closure Cancellations
+    modalCancelBtn.addEventListener('click', closeReportModal);
+
+    // Background Shroud Touches Closure Hook
+    reportModal.addEventListener('click', function (e) {
+        if (e.target === reportModal) {
+            closeReportModal();
+        }
+    });
+
+    // 🥚 Modal Confirmation Execution Logic
+    modalConfirmBtn.addEventListener('click', function () {
+        event.preventDefault();
+        
+        if (!pendingReportPostId) return;
+
+        // Auto-collapse the popup context option menu layout before processing
+        document.querySelectorAll('.post-menu').forEach(menu => menu.style.display = 'none');
+        
+        // Asynchronous backend transmission execution pipeline
+        fetch(`/forums/report/${pendingReportPostId}`, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            closeReportModal(); // Shut the confirmation gate view on the data packet trace return
+
+            if (data.status === 'success') {
+                // INTEGRATION MECHANISM: 
+                // We leverage the standard Global flash alert built in component footer
+                // So report logic doesn't require extra UI components for success loops
+                window.location.reload(); // Quick refresh to clear reported post state
+            } else {
+                alert('Execution Failed: ' + data.message);
+            }
+        })
+        .catch(error => {
+            closeReportModal();
+            console.error('Error handling administrative reporting pipeline network trace:', error);
+            alert('An server authentication error trace occurred while submitting the operation.');
+        });
+    });
+
+})();

@@ -99,6 +99,20 @@
             </div>
         </div>
 
+        <div id="custom-report-modal" class="modal-overlay hidden">
+            <div class="modal-window-box themed-modal">
+                <h3 id="custom-modal-title-text" class="modal-title">REPORT FORUM POST?</h3>
+                <p id="custom-modal-body-msg" class="modal-warning-body">Are you sure you want to report this forum post
+                    to administration panel? Doing so will anonymize the post and transfer it over to management review.
+                </p>
+                <div class="modal-action-row">
+                    <button type="button" id="modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+                    <button type="button" id="modal-confirm-btn"
+                        class="modal-btn confirm-btn confirm-destruction-btn themed-report">Yes, Report</button>
+                </div>
+            </div>
+        </div>
+
         <?= $this->include('components/footer') ?>
         <script src="/assets/js/forums.js"></script>
     </body>

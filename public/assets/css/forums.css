@@ -394,3 +394,88 @@ body {
 .forums-divider {
     display: none !important;
 }
+/* forums.css file: (At bottom of file) */
+
+/* ==========================================================================
+   ADDED: THEMED FORUM REPORTING MODAL MECHANICS
+   ========================================================================== */
+
+#custom-report-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#custom-report-modal.hidden {
+    display: none;
+}
+
+.themed-modal {
+    background: rgba(34, 34, 34, 0.9);
+    border: 3px solid #D83A3A !important; /* Custom destructive red border */
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.modal-title {
+    font-family: 'Luckiest Guy', cursive;
+    color: #D83A3A !important; /* destructive color scheme */
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.modal-warning-body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #ddd;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.modal-action-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.modal-btn {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.2rem;
+    padding: 0.6rem 2rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.cancel-btn {
+    background: #555;
+    color: #fff;
+}
+
+.confirm-destruction-btn {
+    background: #ff5555;
+    color: #fff;
+}
+
+.themed-report:hover {
+    background-color: #D83A3A !important;
+}
+
+@media (max-width: 480px) {
+    .modal-action-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
