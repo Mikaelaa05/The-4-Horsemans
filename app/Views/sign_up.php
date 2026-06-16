@@ -16,25 +16,27 @@
 
         <div class="signup-section">
             <div class="signup-card">
-                <form action="/sign_up" method="post" class="signup-form">
+                <form action="/sign_up" method="post" class="signup-form" novalidate>
                     <label for="username">Username</label>
-                    <input type="text" name="username" id="username" required placeholder="Enter username here...">
+                    <input type="text" name="username" id="username" placeholder="Enter username here..."
+                        value="<?= old('username') ?>">
 
                     <label for="email">Email Address</label>
-                    <input type="email" name="email" id="email" required placeholder="Enter email address here...">
+                    <input type="email" name="email" id="email" placeholder="Enter email address here..."
+                        value="<?= old('email') ?>">
 
                     <label for="password">Password</label>
-                    <input type="password" name="password" id="password" required placeholder="Enter password here...">
+                    <input type="password" name="password" id="password" placeholder="Enter password here...">
 
                     <label for="confirm_password">Confirm Password</label>
-                    <input type="password" name="confirm_password" id="confirm_password" required
+                    <input type="password" name="confirm_password" id="confirm_password"
                         placeholder="Re-enter password here...">
 
-                    <?php if (isset($validation)): ?>
+                    <?php if (isset($validation) && !empty($validation->getErrors())): ?>
                         <div class="signup-errors">
-                            <?= $validation->listErrors() ?>
+                                                <?= $validation->listErrors() ?>
                         </div>
-                    <?php endif; ?>
+                                        <?php endif; ?>
 
                     <button type="submit" class="signup-btn">Enter!</button>
                 </form>

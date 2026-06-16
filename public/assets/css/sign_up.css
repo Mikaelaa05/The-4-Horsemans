@@ -84,3 +84,6 @@ body, html {
     text-align: left;
     border: 1.5px solid #ffe066;
 }
+.hidden-error {
+    display: none !important;
+}
