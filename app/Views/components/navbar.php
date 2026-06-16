@@ -7,18 +7,84 @@ $accountType = $session->get('account_type');
 
 <script>
     (function () {
-        // Run immediately when the navbar loads to guarantee layout transitions fire cleanly
-        function triggerFade() {
+        let loopInterval = null;
+
+        // Sequence assets matching frame logic
+        const frames = [
+            { img: "Shelldon EggSheld Color No BG - HEAD.png", text: "Loading." },
+            { img: "Eggsy EggSheld Color No BG - HEAD.png", text: "Loading.." },
+            { img: "Eggward EggSheld Color No BG - HEAD.png", text: "Loading..." },
+            { img: "Eggwin EggSheld Color No BG - HEAD.png", text: "Loading." },
+            { img: "Megg EggSheld Color No BG - HEAD.png", text: "Loading.." },
+            { img: "Eggatha EggSheld New No BG - HEAD.png", text: "Loading..." }
+        ];
+
+        function startLoadingSequence() {
+            const screen = document.getElementById('global-loading-screen');
+            const characterImg = document.getElementById('loading-character');
+            const loadingText = document.getElementById('loading-text');
+            if (!screen || !characterImg || !loadingText) return;
+
+            // Clear any lingering loop clocks 
+            if (loopInterval) clearInterval(loopInterval);
+
+            let currentFrame = 0;
+
+            // Set first frame instantly
+            characterImg.src = "/assets/img/loading_screen/" + frames[currentFrame].img;
+            loadingText.textContent = frames[currentFrame].text;
+            screen.classList.add('active');
+
+            // Cycle frames every 180ms to match rapid flipping frames
+            loopInterval = setInterval(() => {
+                currentFrame = (currentFrame + 1) % frames.length;
+                characterImg.src = "/assets/img/loading_screen/" + frames[currentFrame].img;
+                loadingText.textContent = frames[currentFrame].text;
+            }, 450);
+        }
+
+        function endLoadingSequence() {
+            const screen = document.getElementById('global-loading-screen');
+            if (screen) screen.classList.remove('active');
+            if (loopInterval) {
+                clearInterval(loopInterval);
+                loopInterval = null;
+            }
+            // Trigger smooth main body layout appearance fade-in
             document.body.classList.add('fade-in');
         }
 
+        // Initialize and clean up when layout structures become available
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', triggerFade);
+            document.addEventListener('DOMContentLoaded', endLoadingSequence);
         } else {
-            triggerFade();
+            window.addEventListener('load', endLoadingSequence);
         }
+
+        // Intercept standard user navigation to instantly deploy animation loop
+        document.addEventListener('click', function (e) {
+            const anchor = e.target.closest('a');
+            if (anchor &&
+                anchor.href &&
+                !anchor.href.includes('#') &&
+                anchor.getAttribute('target') !== '_blank' &&
+                !anchor.href.startsWith('javascript:')) {
+                startLoadingSequence();
+            }
+        });
+
+        document.addEventListener('submit', function () {
+            startLoadingSequence();
+        });
     })();
 </script>
+
+<div id="global-loading-screen" class="loading-overlay">
+    <div class="loading-content">
+        <img id="loading-character" src="" alt="Loading Character" class="loading-sprite">
+        <div id="loading-text" class="loading-caption">Loading.</div>
+    </div>
+</div>
 
 <nav class="navbar">
     <div class="navbar-left">
