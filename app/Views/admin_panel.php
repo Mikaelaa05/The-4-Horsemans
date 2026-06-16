@@ -3,7 +3,8 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Admin Panel - System Moderation Console</title>
+        <link rel="icon" type="image/png" href="/assets/img/eggsheld_logo.png">
+        <title>Admin Panel - EggSheld System Moderation Console</title>
         <link rel="stylesheet" href="/assets/css/main.css">
         <link rel="stylesheet" href="/assets/css/admin_panel.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"

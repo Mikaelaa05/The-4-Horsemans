@@ -3,7 +3,8 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Forgot Password - The 4 Horsemans!</title>
+        <link rel="icon" type="image/png" href="/assets/img/eggsheld_logo.png">
+        <title>Forgot Password - EggSheld</title>
         <link rel="stylesheet" href="/assets/css/main.css">
         <link rel="stylesheet" href="/assets/css/forgot_pass.css">
         <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@700&display=swap"

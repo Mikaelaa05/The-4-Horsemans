@@ -3,7 +3,8 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>About Us - The 4 Horsemans</title>
+        <link rel="icon" type="image/png" href="/assets/img/eggsheld_logo.png">
+        <title>About Us - EggSheld</title>
         <link rel="stylesheet" href="/assets/css/main.css">
         <link rel="stylesheet" href="/assets/css/eggsheld.css">
         <link rel="stylesheet" href="/assets/css/about_us.css">
